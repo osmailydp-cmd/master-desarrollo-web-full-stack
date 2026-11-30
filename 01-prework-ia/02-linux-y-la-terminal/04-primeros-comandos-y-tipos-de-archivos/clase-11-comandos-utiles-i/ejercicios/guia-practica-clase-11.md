@@ -206,16 +206,18 @@ Trabajando desde `Princip`:
 
 **Pregunta:** ¿Qué opción de `cp` necesitamos para copiar todos los archivos y subdirectorios?
 
-## 11. Ejercicio 9 — Eliminar archivos con `rm`
+## 11. Ejercicio 9 — Eliminar archivos y directorios con rm
 
 **Objetivo:** practicar eliminaciones individuales y mediante comodines.
 
-- [ ] Eliminar `copia-fichero.txt`.
-- [ ] Eliminar `prueba11.txt`.
-- [ ] Eliminar todos los archivos `.jpg` que estén directamente dentro de `Princip`, sin borrar los de `Fotos`.
-- [ ] Comprobar que `Fotos` conserva sus imágenes.
-- [ ] Eliminar `CopiaApuntes` y todo su contenido utilizando la opción recursiva.
-- [ ] Verificar que el directorio original `Apuntes` sigue existiendo.
+- [x] Eliminar `copia-fichero.txt`.
+- [x] Eliminar `prueba11.txt`.
+- [x] Listar primero los archivos `.jpg` de `Princip` antes de eliminarlos.
+- [x] Eliminar los archivos `.jpg` mediante un comodín.
+- [x] Comprobar que los archivos `.jpg` de `Fotos` siguen existiendo.
+- [x] Eliminar `CopiaApuntes` y todo su contenido con `rm -r`.
+- [x] Confirmar que el directorio original `Apuntes` sigue intacto.
+- [x] Comprobar el resultado con `tree`.
 
 **Precaución:** antes de utilizar `rm` con comodines, comprobar los nombres seleccionados mediante `ls`. No ejecutar eliminaciones recursivas fuera de nuestra carpeta de práctica.
 

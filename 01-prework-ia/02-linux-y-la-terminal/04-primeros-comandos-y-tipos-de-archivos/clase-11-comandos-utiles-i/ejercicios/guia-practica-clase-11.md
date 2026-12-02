@@ -221,44 +221,45 @@ Trabajando desde `Princip`:
 
 **Precaución:** antes de utilizar `rm` con comodines, comprobar los nombres seleccionados mediante `ls`. No ejecutar eliminaciones recursivas fuera de nuestra carpeta de práctica.
 
-## 12. Ejercicio 10 — Mover archivos con `mv`
+## 12. Ejercicio 10 — Mover archivos con mv
 
 **Objetivo:** trasladar archivos sin crear copias adicionales.
 
-- [ ] Mover `Docs/doc1.txt` hacia `Programa`.
-- [ ] Comprobar que ya no aparece en `Docs`.
-- [ ] Mover `Programa/doc1.txt` nuevamente hacia `Docs`.
-- [ ] Mover `Apuntes/Sistemas/tema1.doc` hacia `Programa`.
-- [ ] Devolver `tema1.doc` a `Apuntes/Sistemas`, utilizando el comodín `*.doc`.
-- [ ] Verificar la estructura con `tree`.
+- [x] Mover `Docs/doc1.txt` hacia `Programa`.
+- [x] Comprobar que `doc1.txt` ya no aparece en `Docs`.
+- [x] Mover `Programa/doc1.txt` nuevamente hacia `Docs`.
+- [x] Mover `Apuntes/Sistemas/tema1.doc` hacia `Programa`.
+- [x] Devolver `tema1.doc` a `Apuntes/Sistemas`.
+- [x] Verificar la estructura con `tree`.
 
 **Pregunta:** ¿Cuál es la diferencia entre utilizar `cp` y `mv` para trasladar un archivo?
 
-## 13. Ejercicio 11 — Renombrar archivos y directorios
+## 13. Ejercicio 11 — Renombrar con mv
 
 **Objetivo:** utilizar `mv` para cambiar nombres.
 
-- [ ] Renombrar `ejercicio1.txt` como `practica-linux.txt`.
-- [ ] Renombrar `ejercicio2.txt` como `comandos-linux.txt`.
-- [ ] Cambiar el nombre del directorio `Linux` por `Terminal`.
-- [ ] Renombrar `informe.pdf` dentro de `Programa` como `reporte-final.pdf`.
-- [ ] Verificar que los archivos conservan su contenido y ubicación correspondiente.
+- [x] Renombrar ejercicio1.txt como practica-linux.txt.
+- [x] Renombrar ejercicio2.txt como comandos-linux.txt.
+- [x] Renombrar el directorio Linux como Terminal.
+- [x] Renombrar informe.pdf como reporte-final.pdf.
+- [x] Comprobar todos los cambios utilizando tree.
+- [x] Verificar que RespaldoPracticas conserva sus nombres originales.
 
-## 14. Ejercicio 12 — Desafío final integrado
+## 14. Ejercicio 12 — ProyectoFinal
 
 **Objetivo:** combinar varios comandos sin recibir instrucciones paso a paso.
 
 Desde `Princip`, realizar las siguientes operaciones:
 
-- [ ] Crear una carpeta `ProyectoFinal`.
-- [ ] Crear dentro de ella los directorios `Documentos`, `Imagenes` y `Backup`.
-- [ ] Copiar los archivos `.txt` que estén directamente en `Princip` hacia `ProyectoFinal/Documentos`.
-- [ ] Copiar las imágenes `.png` de `Fotos` hacia `ProyectoFinal/Imagenes`.
-- [ ] Crear una copia completa de `ProyectoFinal/Documentos` dentro de `ProyectoFinal/Backup`.
-- [ ] Renombrar `ProyectoFinal/Backup` como `ProyectoFinal/Respaldo`.
-- [ ] Crear un fichero `README.txt` en `ProyectoFinal`.
-- [ ] Mostrar toda la estructura final mediante `tree`.
-- [ ] Comprobar que los archivos originales no fueron eliminados.
+- [x] Crear una carpeta `ProyectoFinal`.
+- [x] Crear dentro de ella los directorios `Documentos`, `Imagenes` y `Backup`.
+- [x] Copiar los archivos `.txt` directamente desde `Princip` hacia `ProyectoFinal/Documentos`.
+- [x] Copiar las imágenes `.png` de `Fotos` hacia `ProyectoFinal/Imagenes`.
+- [x] Crear una copia completa de `ProyectoFinal/Documentos` dentro de `ProyectoFinal/Backup`.
+- [x] Renombrar `ProyectoFinal/Backup` como `ProyectoFinal/Respaldo`.
+- [x] Crear un fichero `README.txt` en `ProyectoFinal`.
+- [x] Mostrar toda la estructura final mediante `tree`.
+- [x] Comprobar que los archivos originales no fueron eliminados.
 
 ## 15. Tabla de comandos que debemos dominar
 

@@ -1,0 +1,163 @@
+# LyT Clase 13 — Relación de ejercicios I
+
+## 1. Introducción
+
+En esta clase del módulo **Linux y la Terminal** realizaremos la primera relación de ejercicios prácticos del curso.
+
+El objetivo es poner en práctica los conocimientos adquiridos en las clases anteriores, reforzando el manejo de archivos, directorios, usuarios, grupos, enlaces simbólicos y comodines.
+
+**Material del profesor:**
+
+[Relación de ejercicios I — GitHub](https://github.com/ConquerBlocks/conquerblocks-linux-terminal/blob/master/01_clases/LyT%20Clase%2013%20-%20Relaci%C3%B3n%20de%20ejercicios%20I.md)
+
+[Repositorio del curso](https://github.com/ConquerBlocks/conquerblocks-linux-terminal)
+
+## 2. Preparación del entorno
+
+El profesor utiliza `usuario` como nombre de referencia. En nuestra práctica utilizaremos nuestro usuario real:
+
+- Usuario: `osmaily`
+- Directorio personal: `/home/osmaily`
+
+Los ejercicios se realizarán desde Ubuntu, utilizando la terminal.
+
+## 3. Ejercicio 1 — Uso básico de comandos de manejo de ficheros y directorios
+
+**Objetivo:** practicar la navegación, creación, copia y consulta de archivos y directorios.
+
+- [ ] Situarnos en el directorio `/home/osmaily`.
+- [ ] Comprobar el directorio de trabajo actual.
+- [ ] Crear un directorio llamado `conquer`.
+- [ ] Situarnos en el directorio `conquer`.
+- [ ] Crear el fichero vacío `prueba1.txt`.
+- [ ] Copiar `prueba1.txt` como `prueba2.txt` y `prueba3.txt`.
+- [ ] Situarnos nuevamente en `/home/osmaily`.
+- [ ] Copiar el directorio `conquer` como `conquer_copia`.
+- [ ] Comprobar o listar desde `/home/osmaily` el contenido de los directorios `conquer` y `conquer_copia` en formato largo.
+
+**Comandos y conceptos:** `cd`, `pwd`, `mkdir`, `touch`, `cp`, `ls -l`.
+
+## 4. Ejercicio 2 — Ficheros de usuarios y grupos
+
+**Objetivo:** identificar los campos que contienen los archivos de configuración de usuarios y grupos de Linux.
+
+Indicar qué representa cada campo (separado por `:`) y en qué archivo aparece cada una de las siguientes líneas:
+
+**Primera línea:**
+
+```text
+usuario:x:1000:1000:usuario,,,:/home/usuario:/bin/bash
+```
+
+- [ ] Identificar todos los campos.
+- [ ] Identificar el archivo donde aparece esta información.
+
+**Segunda línea:**
+
+```text
+adm:x:4:usuario
+```
+
+- [ ] Identificar todos los campos.
+- [ ] Identificar el archivo donde aparece esta información.
+
+**Comandos y conceptos:** `/etc/passwd`, `/etc/group`, UID, GID y estructura de los archivos de configuración.
+
+## 5. Ejercicio 3 — Enlaces a ficheros
+
+**Objetivo:** aprender a crear y consultar enlaces simbólicos.
+
+- [ ] Situarnos en `/home/osmaily`.
+- [ ] Crear el directorio `ejercicio3`.
+- [ ] Situarnos en `ejercicio3` mediante direccionamiento relativo.
+- [ ] Crear el fichero `texto.txt` con el siguiente contenido:
+
+```text
+Este es el ejercicio 3
+```
+
+- [ ] Crear un enlace simbólico llamado `enlace.lnk` que apunte a `texto.txt`.
+- [ ] Mostrar el listado del directorio `ejercicio3` en formato largo.
+- [ ] Mostrar los tipos de ficheros contenidos en `ejercicio3`.
+
+**Comandos y conceptos:** `cd`, `mkdir`, `nano`, `ln -s`, `ls -l`, `file`.
+
+## 6. Ejercicio 4 — Uso básico de comandos de manejo de ficheros y directorios
+
+**Objetivo:** practicar la creación de estructuras de directorios, edición, copia y movimiento de archivos.
+
+- [ ] Situarnos en `/home/osmaily`.
+- [ ] Crear un directorio llamado `Practica2`.
+- [ ] Entrar dentro de `Practica` y crear los directorios `Primera`, `Segunda` y `Tercera`.
+- [ ] Entrar en `Primera` y crear los directorios `EV1` y `EV2`.
+- [ ] Utilizar `nano` para crear un documento llamado `f1.txt` dentro de `EV1`, que contenga un nombre cualquiera.
+- [ ] Cambiarnos al directorio `Tercera` utilizando direccionamiento relativo.
+- [ ] Copiar `f1.txt` a la carpeta `Tercera` con el nombre `f2.txt`.
+- [ ] Mover `f2.txt` a la carpeta `Segunda`.
+- [ ] Mostrar el árbol del directorio `/home/osmaily`.
+
+**Comandos y conceptos:** `mkdir`, `cd`, `nano`, `cp`, `mv`, `tree`.
+
+**Observación sobre el enunciado:** el profesor indica primero crear `Practica2`, pero después menciona entrar en `Practica`. Revisaremos esta inconsistencia antes de ejecutar ese paso para mantener una estructura coherente.
+
+## 7. Ejercicio 5 — Manejo de comodines
+
+**Objetivo:** practicar la selección de archivos mediante patrones y comodines.
+
+- [ ] Situarnos en `/home/osmaily`.
+- [ ] Crear el directorio `ejercicio5`.
+- [ ] Situarnos en `ejercicio5` mediante direccionamiento relativo.
+- [ ] Crear un fichero vacío llamado `texto1.txt`.
+- [ ] Copiar `texto1.txt` como `texto2.txt`.
+- [ ] Copiar `texto1.txt` como `texto3.txt`.
+- [ ] Copiar `texto1.txt` como `texto4.txt`.
+- [ ] Copiar `texto1.txt` como `texto5.txt`.
+- [ ] Crear un directorio llamado `ficheros1`.
+- [ ] Copiar todos los ficheros terminados en `.txt` dentro de `ficheros1`.
+- [ ] Crear un directorio llamado `ficheros2`.
+- [ ] Copiar todos los ficheros que empiezan por `texto` y terminan en `.txt` dentro de `ficheros2`.
+- [ ] Crear un directorio llamado `ficheros3`.
+- [ ] Copiar todos los ficheros que empiezan por `texto` seguidos de un número del 1 al 3 dentro de `ficheros3`.
+- [ ] Mostrar el listado del directorio `ejercicio5` y todos sus subdirectorios en formato largo.
+
+**Comandos y conceptos:** `touch`, `cp`, `mkdir`, comodines `*`, patrones de selección y `ls -lR`.
+
+## 8. Resumen de comandos y conceptos de la clase
+
+| Comando / concepto | Aplicación |
+|---|---|
+| `cd` | Navegar entre directorios. |
+| `pwd` | Consultar la ubicación actual. |
+| `mkdir` | Crear directorios. |
+| `touch` | Crear archivos vacíos. |
+| `cp` | Copiar archivos y directorios. |
+| `mv` | Mover o renombrar archivos. |
+| `ls -l` | Listar archivos en formato largo. |
+| `ls -lR` | Listar recursivamente en formato largo. |
+| `nano` | Crear y editar archivos de texto. |
+| `ln -s` | Crear enlaces simbólicos. |
+| `file` | Identificar tipos de archivos. |
+| `tree` | Visualizar estructuras de directorios. |
+| `/etc/passwd` | Consultar información de usuarios. |
+| `/etc/group` | Consultar información de grupos. |
+| `*` | Seleccionar archivos mediante comodines. |
+
+## 9. Registro de progreso
+
+| Ejercicio | Tema | Estado |
+|---|---|---|
+| 1 | Archivos y directorios | Pendiente |
+| 2 | Usuarios y grupos | Pendiente |
+| 3 | Enlaces simbólicos | Pendiente |
+| 4 | Estructuras y movimiento de archivos | Pendiente |
+| 5 | Comodines | Pendiente |
+
+## 10. Objetivo final
+
+Completar los cinco ejercicios comprendiendo el funcionamiento de cada comando y verificando los resultados directamente en Ubuntu.
+
+Al finalizar, documentaremos los comandos utilizados, los resultados obtenidos, las explicaciones de los conceptos nuevos y las capturas de pantalla que permitan demostrar las prácticas realizadas.
+
+**Estado de la clase:** En proceso.
+
+**Siguiente paso:** comenzar el Ejercicio 1.

@@ -21,21 +21,31 @@ El profesor utiliza `usuario` como nombre de referencia. En nuestra práctica ut
 
 Los ejercicios se realizarán desde Ubuntu, utilizando la terminal.
 
-## 3. Ejercicio 1 — Uso básico de comandos de manejo de ficheros y directorios
+## 3.Ejercicio 1. Uso básico de comandos de manejo de ficheros y directorios
 
 **Objetivo:** practicar la navegación, creación, copia y consulta de archivos y directorios.
 
-- [ ] Situarnos en el directorio `/home/osmaily`.
-- [ ] Comprobar el directorio de trabajo actual.
-- [ ] Crear un directorio llamado `conquer`.
-- [ ] Situarnos en el directorio `conquer`.
-- [ ] Crear el fichero vacío `prueba1.txt`.
-- [ ] Copiar `prueba1.txt` como `prueba2.txt` y `prueba3.txt`.
-- [ ] Situarnos nuevamente en `/home/osmaily`.
-- [ ] Copiar el directorio `conquer` como `conquer_copia`.
-- [ ] Comprobar o listar desde `/home/osmaily` el contenido de los directorios `conquer` y `conquer_copia` en formato largo.
+| Estado | Enunciado | Respuesta / Comando |
+|:---:|---|---|
+| ☑ | Situarnos en el directorio `/home/osmaily`. | `cd ~` |
+| ☑ | Comprobar el directorio de trabajo actual. | `pwd` → `/home/osmaily` |
+| ☑ | Crear un directorio llamado `conquer`. | `mkdir conquer` |
+| ☑ | Situarnos en el directorio `conquer`. | `cd conquer` |
+| ☑ | Crear el fichero vacío `prueba1.txt`. | `touch prueba1.txt` |
+| ☑ | Copiar `prueba1.txt` como `prueba2.txt` y `prueba3.txt`. | `cp prueba1.txt prueba2.txt`<br>`cp prueba1.txt prueba3.txt` |
+| ☑ | Situarnos en el directorio `/home/osmaily`. | `cd ~` |
+| ☑ | Copiar el directorio `conquer` como `conquer_copia`. | `cp -r conquer/ conquer_copia` |
+| ☑ | Comprobar o listar desde `/home/osmaily` el contenido de ambos directorios en formato largo. | `ls -l /home/osmaily/conquer`<br>`ls -l /home/osmaily/conquer_copia/` |
 
-**Comandos y conceptos:** `cd`, `pwd`, `mkdir`, `touch`, `cp`, `ls -l`.
+**Resultado de la comprobación:**
+
+Ambos directorios contienen los siguientes archivos:
+
+- `prueba1.txt`
+- `prueba2.txt`
+- `prueba3.txt`
+
+Los seis archivos son ficheros vacíos (0 bytes), tal como se solicitó.
 
 ## 4. Ejercicio 2 — Ficheros de usuarios y grupos
 

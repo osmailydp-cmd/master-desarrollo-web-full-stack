@@ -73,6 +73,55 @@ adm:x:4:usuario
 
 **Comandos y conceptos:** `/etc/passwd`, `/etc/group`, UID, GID y estructura de los archivos de configuración.
 
+### 4.1. Buscar información en archivos con `grep`
+
+| ¿Qué necesito hacer? | Comando |
+|---|---|
+| Buscar un texto dentro de un archivo. | `grep 'texto' archivo` |
+| Buscar un texto e indicar el número de línea. | `grep -n 'texto' archivo` |
+| Buscar líneas que comiencen por un texto. | `grep -n '^texto' archivo` |
+| Buscar un registro que comience exactamente por `adm:`. | `grep -n '^adm:' /etc/group` |
+
+### 4.2. Mostrar líneas específicas con `sed`
+
+| ¿Qué necesito hacer? | Comando |
+|---|---|
+| Mostrar solamente la línea 5. | `sed -n '5p' archivo` |
+| Mostrar solamente la línea 33. | `sed -n '33p' archivo` |
+| Mostrar las líneas 5 y 33. | `sed -n '5p;33p' archivo` |
+| Mostrar desde la línea 10 hasta la 15. | `sed -n '10,15p' archivo` |
+
+### 4.3. Significado de los símbolos y opciones
+
+| Símbolo / opción | Significado |
+|---|---|
+| `^` | Principio de la línea. |
+| `$` | Final de la línea. |
+| `-n` en grep | Mostrar el número de línea. |
+| `-n` en sed | Evitar la impresión automática de todas las líneas. |
+| `p` en sed | Imprimir la línea seleccionada. |
+
+### 4.4. Diferencia entre `grep` y `sed`
+
+- **grep:** busca información por su contenido, aunque no conozcamos el número de línea.
+- **sed:** permite seleccionar y mostrar líneas específicas cuando conocemos su número.
+
+### 4.5. Ejemplo práctico
+
+Buscar el grupo `adm` en `/etc/group` e identificar su número de línea:
+
+```bash
+grep -n '^adm:' /etc/group
+```
+
+Si el resultado indica que está en la línea 4, mostrar exclusivamente esa línea:
+
+```bash
+sed -n '4p' /etc/group
+```
+
+**Conclusión:** `grep` permite localizar información y `sed` permite mostrar líneas específicas sin recorrer todo el archivo.
+
 ## 5. Ejercicio 3 — Enlaces a ficheros
 
 **Objetivo:** aprender a crear y consultar enlaces simbólicos.

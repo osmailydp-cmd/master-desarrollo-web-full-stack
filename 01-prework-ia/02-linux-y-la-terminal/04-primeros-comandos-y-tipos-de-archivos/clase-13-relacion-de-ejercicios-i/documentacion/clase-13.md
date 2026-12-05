@@ -164,7 +164,9 @@ sed -n '4p' /etc/group
 ## 5. Ejercicio 3 — Enlaces a ficheros
 
 **Objetivo:** aprender a crear y consultar enlaces simbólicos.
+
 **Comandos y conceptos:** `cd`, `mkdir`, `nano`, `ln -s`, `ls -l`, `file`.
+
 **Estado: Completado (8/8)**
 
 | Estado | Enunciado | Respuesta / Comando |

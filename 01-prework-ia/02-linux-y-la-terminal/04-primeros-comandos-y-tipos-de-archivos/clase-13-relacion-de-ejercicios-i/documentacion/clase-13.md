@@ -73,6 +73,28 @@ adm:x:4:usuario
 
 **Comandos y conceptos:** `/etc/passwd`, `/etc/group`, UID, GID y estructura de los archivos de configuración.
 
+### Los siete campos de `/etc/passwd`
+
+**Ejemplo de registro:**
+
+```text
+osmaily:x:1000:1000:Osmaily,,,:/home/osmaily:/bin/bash
+```
+
+Cada campo está separado por dos puntos (`:`).
+
+| N.º | Valor | Significado |
+|---:|---|---|
+| 1 | `osmaily` | Nombre del usuario. |
+| 2 | `x` | Indica que la contraseña cifrada se almacena en `/etc/shadow`, no directamente en `/etc/passwd`. |
+| 3 | `1000` | **UID:** identificador numérico del usuario. |
+| 4 | `1000` | **GID:** identificador del grupo principal del usuario. |
+| 5 | `Osmaily,,,` | Información descriptiva del usuario (campo GECOS). |
+| 6 | `/home/osmaily` | Directorio personal del usuario. |
+| 7 | `/bin/bash` | Shell asignada al usuario para iniciar sesión. |
+
+**Importante:** la `x` no representa la contraseña; señala que la información de contraseña se gestiona mediante `/etc/shadow`.
+
 ### 4.1. Buscar información en archivos con `grep`
 
 | ¿Qué necesito hacer? | Comando |

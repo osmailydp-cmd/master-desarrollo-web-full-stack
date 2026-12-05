@@ -59,8 +59,8 @@ Indicar qué representa cada campo (separado por `:`) y en qué archivo aparece 
 usuario:x:1000:1000:usuario,,,:/home/usuario:/bin/bash
 ```
 
-- [ ] Identificar todos los campos.
-- [ ] Identificar el archivo donde aparece esta información.
+- [x] Identificar todos los campos.
+- [x] Identificar el archivo donde aparece esta información.
 
 **Segunda línea:**
 
@@ -68,8 +68,8 @@ usuario:x:1000:1000:usuario,,,:/home/usuario:/bin/bash
 adm:x:4:usuario
 ```
 
-- [ ] Identificar todos los campos.
-- [ ] Identificar el archivo donde aparece esta información.
+- [x] Identificar todos los campos.
+- [x] Identificar el archivo donde aparece esta información.
 
 **Comandos y conceptos:** `/etc/passwd`, `/etc/group`, UID, GID y estructura de los archivos de configuración.
 

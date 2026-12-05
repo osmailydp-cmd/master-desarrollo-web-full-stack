@@ -164,24 +164,7 @@ sed -n '4p' /etc/group
 ## 5. Ejercicio 3 — Enlaces a ficheros
 
 **Objetivo:** aprender a crear y consultar enlaces simbólicos.
-
-- [x] Situarnos en `/home/osmaily`.
-- [x] Crear el directorio `ejercicio3`.
-- [x] Situarnos en `ejercicio3` mediante direccionamiento relativo.
-- [x] Crear el fichero `texto.txt` con el siguiente contenido:
-
-```text
-Este es el ejercicio 3
-```
-
-- [x] Crear un enlace simbólico llamado `enlace.lnk` que apunte a `texto.txt`.
-- [x] Mostrar el listado del directorio `ejercicio3` en formato largo.
-- [x] Mostrar los tipos de ficheros contenidos en `ejercicio3`.
-
 **Comandos y conceptos:** `cd`, `mkdir`, `nano`, `ln -s`, `ls -l`, `file`.
-
-### Ejercicio 3 — Enlaces a ficheros
-
 **Estado: Completado (8/8)**
 
 | Estado | Enunciado | Respuesta / Comando |

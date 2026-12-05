@@ -201,19 +201,38 @@ enlace.lnk: symbolic link to texto.txt
 
 **Objetivo:** practicar la creación de estructuras de directorios, edición, copia y movimiento de archivos.
 
-- [ ] Situarnos en `/home/osmaily`.
-- [ ] Crear un directorio llamado `Practica2`.
-- [ ] Entrar dentro de `Practica` y crear los directorios `Primera`, `Segunda` y `Tercera`.
-- [ ] Entrar en `Primera` y crear los directorios `EV1` y `EV2`.
-- [ ] Utilizar `nano` para crear un documento llamado `f1.txt` dentro de `EV1`, que contenga un nombre cualquiera.
-- [ ] Cambiarnos al directorio `Tercera` utilizando direccionamiento relativo.
-- [ ] Copiar `f1.txt` a la carpeta `Tercera` con el nombre `f2.txt`.
-- [ ] Mover `f2.txt` a la carpeta `Segunda`.
-- [ ] Mostrar el árbol del directorio `/home/osmaily`.
-
 **Comandos y conceptos:** `mkdir`, `cd`, `nano`, `cp`, `mv`, `tree`.
 
-**Observación sobre el enunciado:** el profesor indica primero crear `Practica2`, pero después menciona entrar en `Practica`. Revisaremos esta inconsistencia antes de ejecutar ese paso para mantener una estructura coherente.
+**Estado: Completado**
+
+| Estado | Enunciado | Respuesta / Comando |
+|:---:|---|---|
+| ☑ | Situarnos en `/home/osmaily`. | `cd ~` |
+| ☑ | Comprobar el directorio actual. | `pwd` → `/home/osmaily` |
+| ☑ | Crear el directorio `Practica2`. | `mkdir Practica2` |
+| ☑ | Entrar en `Practica2` y crear `Primera`, `Segunda` y `Tercera`. | `cd Practica2/` y `mkdir Primera Segunda Tercera` |
+| ☑ | Entrar en `Primera` y crear `EV1` y `EV2`. | `cd Primera/` y `mkdir EV1 EV2` |
+| ☑ | Crear `f1.txt` dentro de `EV1` con Nano. | `nano EV1/f1.txt` |
+| ☑ | Comprobar el contenido de `f1.txt`. | `cat EV1/f1.txt` → `ejercicio 4` |
+| ☑ | Acceder a `Tercera` mediante una ruta relativa. | `cd ../Tercera/` |
+| ☑ | Copiar `f1.txt` a `Tercera` como `f2.txt`. | Desde `Practica2`: `cp Primera/EV1/f1.txt Tercera/f2.txt` |
+| ☑ | Mover `f2.txt` a `Segunda`. | `mv Tercera/f2.txt Segunda/` |
+| ☑ | Mostrar el árbol de `/home/osmaily`. | `cd ~` y `tree` |
+
+**Resultado final de la práctica:**
+
+```text
+Practica2/
+├── Primera/
+│   ├── EV1/
+│   │   └── f1.txt
+│   └── EV2/
+├── Segunda/
+│   └── f2.txt
+└── Tercera/
+
+5 directories, 2 files
+```
 
 ## 7. Ejercicio 5 — Manejo de comodines
 

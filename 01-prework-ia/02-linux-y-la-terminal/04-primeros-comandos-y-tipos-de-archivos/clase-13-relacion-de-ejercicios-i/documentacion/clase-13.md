@@ -165,20 +165,52 @@ sed -n '4p' /etc/group
 
 **Objetivo:** aprender a crear y consultar enlaces simbólicos.
 
-- [ ] Situarnos en `/home/osmaily`.
-- [ ] Crear el directorio `ejercicio3`.
-- [ ] Situarnos en `ejercicio3` mediante direccionamiento relativo.
-- [ ] Crear el fichero `texto.txt` con el siguiente contenido:
+- [x] Situarnos en `/home/osmaily`.
+- [x] Crear el directorio `ejercicio3`.
+- [x] Situarnos en `ejercicio3` mediante direccionamiento relativo.
+- [x] Crear el fichero `texto.txt` con el siguiente contenido:
 
 ```text
 Este es el ejercicio 3
 ```
 
-- [ ] Crear un enlace simbólico llamado `enlace.lnk` que apunte a `texto.txt`.
-- [ ] Mostrar el listado del directorio `ejercicio3` en formato largo.
-- [ ] Mostrar los tipos de ficheros contenidos en `ejercicio3`.
+- [x] Crear un enlace simbólico llamado `enlace.lnk` que apunte a `texto.txt`.
+- [x] Mostrar el listado del directorio `ejercicio3` en formato largo.
+- [x] Mostrar los tipos de ficheros contenidos en `ejercicio3`.
 
 **Comandos y conceptos:** `cd`, `mkdir`, `nano`, `ln -s`, `ls -l`, `file`.
+
+### Ejercicio 3 — Enlaces a ficheros
+
+**Estado: Completado (8/8)**
+
+| Estado | Enunciado | Respuesta / Comando |
+|:---:|---|---|
+| ☑ | Situarnos en `/home/osmaily`. | `cd ~` |
+| ☑ | Crear el directorio `ejercicio3`. | `mkdir ejercicio3` |
+| ☑ | Entrar en `ejercicio3` mediante direccionamiento relativo. | `cd ejercicio3/` |
+| ☑ | Crear `texto.txt` con el contenido «Este es el ejercicio 3». | `nano texto.txt` |
+| ☑ | Comprobar el contenido de `texto.txt`. | `cat texto.txt` |
+| ☑ | Crear un enlace simbólico `enlace.lnk` que apunte a `texto.txt`. | `ln -s texto.txt enlace.lnk` |
+| ☑ | Mostrar el listado de `ejercicio3` en formato largo. | `ls -l ejercicio3/` (desde `/home/osmaily`) |
+| ☑ | Mostrar los tipos de ficheros contenidos en `ejercicio3`. | `file texto.txt enlace.lnk` |
+
+**Resultados verificados:**
+
+Contenido del archivo:
+
+```text
+Este es el ejercicio 3
+```
+
+Tipos de ficheros:
+
+```text
+texto.txt:  ASCII text
+enlace.lnk: symbolic link to texto.txt
+```
+
+**Concepto aprendido:** `ln -s` crea un enlace simbólico que apunta a otro archivo sin duplicar su contenido.
 
 ## 6. Ejercicio 4 — Uso básico de comandos de manejo de ficheros y directorios
 

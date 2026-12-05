@@ -238,23 +238,58 @@ Practica2/
 
 **Objetivo:** practicar la selección de archivos mediante patrones y comodines.
 
-- [ ] Situarnos en `/home/osmaily`.
-- [ ] Crear el directorio `ejercicio5`.
-- [ ] Situarnos en `ejercicio5` mediante direccionamiento relativo.
-- [ ] Crear un fichero vacío llamado `texto1.txt`.
-- [ ] Copiar `texto1.txt` como `texto2.txt`.
-- [ ] Copiar `texto1.txt` como `texto3.txt`.
-- [ ] Copiar `texto1.txt` como `texto4.txt`.
-- [ ] Copiar `texto1.txt` como `texto5.txt`.
-- [ ] Crear un directorio llamado `ficheros1`.
-- [ ] Copiar todos los ficheros terminados en `.txt` dentro de `ficheros1`.
-- [ ] Crear un directorio llamado `ficheros2`.
-- [ ] Copiar todos los ficheros que empiezan por `texto` y terminan en `.txt` dentro de `ficheros2`.
-- [ ] Crear un directorio llamado `ficheros3`.
-- [ ] Copiar todos los ficheros que empiezan por `texto` seguidos de un número del 1 al 3 dentro de `ficheros3`.
-- [ ] Mostrar el listado del directorio `ejercicio5` y todos sus subdirectorios en formato largo.
-
 **Comandos y conceptos:** `touch`, `cp`, `mkdir`, comodines `*`, patrones de selección y `ls -lR`.
+
+### Ejercicio 5 — Manejo de comodines
+
+**Estado: Completado (15/15)**
+
+| Estado | Enunciado | Respuesta / Comando |
+|:---:|---|---|
+| ☑ | Situarnos en `/home/osmaily`. | `cd ~` |
+| ☑ | Crear el directorio `ejercicio5`. | `mkdir ejercicio5` |
+| ☑ | Entrar en `ejercicio5` mediante una ruta relativa. | `cd ejercicio5/` |
+| ☑ | Crear el fichero vacío `texto1.txt`. | `touch texto1.txt` |
+| ☑ | Copiar `texto1.txt` como `texto2.txt`. | `cp texto1.txt texto2.txt` |
+| ☑ | Copiar `texto1.txt` como `texto3.txt`. | `cp texto1.txt texto3.txt` |
+| ☑ | Copiar `texto1.txt` como `texto4.txt`. | `cp texto1.txt texto4.txt` |
+| ☑ | Copiar `texto1.txt` como `texto5.txt`. | `cp texto1.txt texto5.txt` |
+| ☑ | Crear el directorio `ficheros1`. | `mkdir ficheros1` |
+| ☑ | Copiar todos los archivos `.txt` a `ficheros1`. | `cp *.txt ficheros1/` |
+| ☑ | Crear el directorio `ficheros2`. | `mkdir ficheros2` |
+| ☑ | Copiar los archivos que comienzan por `texto` y terminan en `.txt` a `ficheros2`. | `cp texto*.txt ficheros2/` |
+| ☑ | Crear el directorio `ficheros3`. | `mkdir ficheros3` |
+| ☑ | Copiar los archivos `texto1.txt`, `texto2.txt` y `texto3.txt` a `ficheros3`. | `cp texto[123].txt ficheros3/` |
+| ☑ | Listar `ejercicio5` y sus subdirectorios en formato largo. | `ls -lR` |
+
+**Resultado final verificado:**
+
+```text
+ejercicio5/
+├── ficheros1/
+│   ├── texto1.txt
+│   ├── texto2.txt
+│   ├── texto3.txt
+│   ├── texto4.txt
+│   └── texto5.txt
+├── ficheros2/
+│   ├── texto1.txt
+│   ├── texto2.txt
+│   ├── texto3.txt
+│   ├── texto4.txt
+│   └── texto5.txt
+├── ficheros3/
+│   ├── texto1.txt
+│   ├── texto2.txt
+│   └── texto3.txt
+├── texto1.txt
+├── texto2.txt
+├── texto3.txt
+├── texto4.txt
+└── texto5.txt
+
+3 directories, 18 files
+```
 
 ## 8. Resumen de comandos y conceptos de la clase
 

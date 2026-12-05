@@ -95,6 +95,23 @@ Cada campo está separado por dos puntos (`:`).
 
 **Importante:** la `x` no representa la contraseña; señala que la información de contraseña se gestiona mediante `/etc/shadow`.
 
+### Los cuatro campos de `/etc/group`
+
+**Ejemplo:**
+
+```text
+adm:x:4:usuario
+```
+
+| N.º | Valor | Significado |
+|---:|---|---|
+| 1 | `adm` | Nombre del grupo. |
+| 2 | `x` | La contraseña del grupo, si existe, se gestiona en `/etc/gshadow`. |
+| 3 | `4` | **GID:** identificador numérico del grupo. |
+| 4 | `usuario` | Usuario que pertenece al grupo como miembro adicional. |
+
+**Nota:** `/etc/group` contiene información sobre los grupos de Linux y sus miembros adicionales.
+
 ### 4.1. Buscar información en archivos con `grep`
 
 | ¿Qué necesito hacer? | Comando |

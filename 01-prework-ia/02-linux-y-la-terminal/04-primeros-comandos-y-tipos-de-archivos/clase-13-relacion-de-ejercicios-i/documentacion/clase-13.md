@@ -315,18 +315,18 @@ ejercicio5/
 
 | Ejercicio | Tema | Estado |
 |---|---|---|
-| 1 | Archivos y directorios | Pendiente |
-| 2 | Usuarios y grupos | Pendiente |
-| 3 | Enlaces simbólicos | Pendiente |
-| 4 | Estructuras y movimiento de archivos | Pendiente |
-| 5 | Comodines | Pendiente |
+| 1 | Archivos y directorios | ✅ Completado |
+| 2 | Usuarios y grupos | ✅ Completado |
+| 3 | Enlaces simbólicos | ✅ Completado |
+| 4 | Estructuras y movimiento de archivos | ✅ Completado |
+| 5 | Comodines | ✅ Completado |
+
+**Progreso: 5 de 5 ejercicios completados (100 %).**
 
 ## 10. Objetivo final
 
-Completar los cinco ejercicios comprendiendo el funcionamiento de cada comando y verificando los resultados directamente en Ubuntu.
+Completar los cinco ejercicios de la relación, utilizando los comandos estudiados y comprobando sus resultados directamente en Ubuntu.
 
-Al finalizar, documentaremos los comandos utilizados, los resultados obtenidos, las explicaciones de los conceptos nuevos y las capturas de pantalla que permitan demostrar las prácticas realizadas.
+Los ejercicios quedaron documentados con sus enunciados, comandos utilizados y resultados verificados.
 
-**Estado de la clase:** En proceso.
-
-**Siguiente paso:** comenzar el Ejercicio 1.
+**Estado de la clase: Completada.**

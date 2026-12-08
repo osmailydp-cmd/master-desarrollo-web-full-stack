@@ -1,1 +1,290 @@
+# LyT Clase 14 — Comandos útiles III
 
+## 1. Introducción
+
+En esta clase del módulo **Linux y la Terminal** se estudian comandos para buscar archivos, extraer información, empaquetar, comprimir, redireccionar datos y combinar operaciones desde la terminal.
+
+**Repositorio:** https://github.com/ConquerBlocks/conquerblocks-linux-terminal
+
+---
+
+## 2. Comando `cut` — Extraer campos y caracteres
+
+Permite obtener determinadas columnas o caracteres de un archivo de texto.
+
+| Opción | Función |
+|---|---|
+| `-d` | Indica el carácter separador de los campos. |
+| `-f` | Selecciona uno o varios campos. |
+| `-c` | Selecciona posiciones de caracteres. |
+
+**Ejemplos:**
+
+```bash
+cut -d ":" -f 1 /etc/passwd
+cut -d ":" -f 1,3 /etc/passwd
+cut -d ":" -f 1,6 /etc/passwd
+cut -c 1-5 archivo.txt
+```
+
+| Ejemplo | Resultado |
+|---|---|
+| `-f 1` | Nombres de usuario. |
+| `-f 1,3` | Nombre y UID. |
+| `-f 1,6` | Nombre y directorio personal. |
+| `-c 1-5` | Primeros cinco caracteres de cada línea. |
+
+---
+
+## 3. Comando `locate` — Localizar archivos
+
+Busca archivos por su nombre utilizando una base de datos del sistema.
+
+**Ejemplo:**
+
+```bash
+locate firefox.sh
+```
+
+Es rápido, pero puede no encontrar archivos recientes si la base de datos todavía no se ha actualizado.
+
+---
+
+## 4. Comando `find` — Buscar archivos y directorios
+
+Busca archivos recorriendo directorios y aplicando criterios.
+
+**Sintaxis:**
+
+```bash
+find ruta criterios
+```
+
+| Opción | Función |
+|---|---|
+| `-name` | Buscar por nombre. |
+| `-iname` | Buscar sin distinguir mayúsculas y minúsculas. |
+| `-type f` | Buscar archivos regulares. |
+| `-type d` | Buscar directorios. |
+| `-type l` | Buscar enlaces simbólicos. |
+| `-L` | Seguir enlaces simbólicos durante la búsqueda. |
+| `-exec` | Ejecutar una operación con los elementos encontrados. |
+
+**Ejemplos:**
+
+```bash
+find . -name ejercicio3
+find . -name "*.txt"
+find . -type d -name ejercicio3
+find /home/osmaily -type f -name "*.txt"
+```
+
+**Diferencia:** `locate` consulta una base de datos; `find` recorre los directorios.
+
+---
+
+## 5. Comando `tar` — Empaquetar y comprimir
+
+Agrupa varios archivos o directorios en un solo paquete. También puede combinar el empaquetado con compresión.
+
+### Opciones principales
+
+| Opción | Función |
+|---|---|
+| `-c` | Crear un paquete. |
+| `-x` | Extraer archivos. |
+| `-t` | Listar el contenido. |
+| `-v` | Mostrar detalles de la operación. |
+| `-f` | Indicar el archivo del paquete. |
+| `-z` | Utilizar compresión gzip. |
+| `-j` | Utilizar compresión bzip2. |
+
+### Ejemplos según el formato
+
+| Operación | Comando |
+|---|---|
+| Crear `.tar` | `tar -cvf paquete.tar directorio/` |
+| Listar contenido | `tar -tvf paquete.tar` |
+| Extraer `.tar` | `tar -xvf paquete.tar` |
+| Crear `.tar.gz` | `tar -czvf paquete.tar.gz directorio/` |
+| Extraer `.tar.gz` | `tar -xzvf paquete.tar.gz` |
+| Crear `.tar.bz2` | `tar -cjvf paquete.tar.bz2 directorio/` |
+| Extraer `.tar.bz2` | `tar -xjvf paquete.tar.bz2` |
+
+**Importante:** `tar` sin compresión empaqueta archivos; las opciones `-z` y `-j` permiten comprimir el contenido.
+
+---
+
+## 6. Compresión — `gzip`, `bzip2` y ZIP
+
+### `gzip`
+
+Comprime archivos individuales con extensión `.gz`.
+
+| Comando | Función |
+|---|---|
+| `gzip -9 archivo` | Comprimir con nivel máximo. |
+| `gzip -l archivo.gz` | Consultar información de compresión. |
+| `gzip -d archivo.gz` | Descomprimir. |
+
+### `bzip2`
+
+Comprime archivos individuales con extensión `.bz2`.
+
+| Comando | Función |
+|---|---|
+| `bzip2 -z archivo` | Comprimir. |
+| `bzip2 -t archivo.bz2` | Comprobar la integridad. |
+| `bzip2 -d archivo.bz2` | Descomprimir. |
+
+**ZIP:** aparece en el índice de la clase, aunque el PDF no desarrolla sus comandos específicos.
+
+---
+
+## 7. Redireccionamiento de entrada, salida y errores
+
+Permite enviar los datos de un comando hacia archivos u otros destinos.
+
+### Flujos estándar
+
+| Número | Flujo | Significado |
+|---|---|---|
+| `0` | stdin | Entrada estándar. |
+| `1` | stdout | Salida estándar. |
+| `2` | stderr | Salida de errores. |
+
+### Operadores principales
+
+| Operador | Función | Ejemplo |
+|---|---|---|
+| `>` | Guardar la salida, sobrescribiendo el archivo. | `ls -l > listado.txt` |
+| `>>` | Añadir la salida al final del archivo. | `df -h >> listado.txt` |
+| `<` | Utilizar un archivo como entrada. | `wc < listado.txt` |
+| `2>` | Redireccionar errores. | `comando 2> errores.txt` |
+| `2>&1` | Enviar errores al destino de la salida estándar. | `comando 2>&1` |
+
+**Diferencia fundamental:**
+
+- `>` reemplaza el contenido anterior.
+- `>>` conserva el contenido y agrega información.
+
+### Descartar información
+
+```bash
+comando > /dev/null
+comando 2> /dev/null
+```
+
+`/dev/null` descarta la información que recibe.
+
+---
+
+## 8. Pipelines — Tuberías `|`
+
+Permiten conectar varios comandos: la salida de uno se convierte en la entrada del siguiente.
+
+| ¿Qué queremos hacer? | Comando |
+|---|---|
+| Mostrar un listado por páginas. | `ls -ltr \| more` |
+| Filtrar archivos por un texto. | `ls -ltr \| grep futbol` |
+| Aplicar dos filtros consecutivos. | `ls -ltr \| grep futbol \| grep txt` |
+| Ordenar un archivo alfabéticamente. | `cat futbol.txt \| sort` |
+| Ordenar y seleccionar la primera columna. | `cat futbol.txt \| sort \| cut -d " " -f 1` |
+| Obtener solamente el primer resultado. | `cat futbol.txt \| sort \| cut -d " " -f 1 \| head -1` |
+
+Ejemplo adicional:
+
+```bash
+cat archivo.txt | wc
+```
+
+Permite contar las líneas, palabras y bytes del contenido recibido.
+
+**Símbolo utilizado:** `|`
+
+---
+
+## 9. Ejecutar comandos en segundo plano — `&`
+
+Permite iniciar un comando sin mantener ocupada la terminal.
+
+**Ejemplo:**
+
+```bash
+firefox &
+```
+
+Inicia Firefox en segundo plano y permite continuar utilizando la terminal.
+
+---
+
+## 10. Ejecutar varios comandos — `&&`
+
+Permite encadenar comandos en una misma línea.
+
+El siguiente comando se ejecuta únicamente si el anterior termina correctamente.
+
+**Ejemplo:**
+
+```bash
+ls -ltr && cat futbol.txt && df -h
+```
+
+### Comparación de operadores
+
+| Operador | Función |
+|---|---|
+| `\|` | Envía la salida de un comando al siguiente. |
+| `&&` | Ejecuta el siguiente comando si el anterior tuvo éxito. |
+| `&` | Ejecuta un comando en segundo plano. |
+
+---
+
+## 11. Otros comandos incluidos en el material
+
+El PDF también repasa herramientas estudiadas anteriormente.
+
+| Comando | Función |
+|---|---|
+| `grep` | Buscar texto mediante patrones. |
+| `sort` | Ordenar líneas de texto. |
+| `less` | Visualizar archivos y desplazarse por ellos. |
+| `whereis` | Localizar ejecutables y archivos relacionados. |
+| `tree -L 3` | Mostrar un árbol limitado a tres niveles. |
+| `cat -n` | Mostrar líneas numeradas. |
+| `wc -m` | Contar caracteres. |
+
+### Opciones destacadas de `grep`
+
+| Opción | Función |
+|---|---|
+| `-n` | Mostrar números de línea. |
+| `-i` | Ignorar mayúsculas y minúsculas. |
+| `-v` | Mostrar líneas que no coinciden. |
+| `-r` | Buscar recursivamente. |
+| `-c` | Contar líneas coincidentes. |
+| `-w` | Buscar palabras completas. |
+
+---
+
+## 12. Resumen general
+
+| Comando / operador | Uso principal |
+|---|---|
+| `cut` | Extraer campos y caracteres. |
+| `locate` | Buscar nombres rápidamente. |
+| `find` | Buscar archivos con criterios. |
+| `tar` | Empaquetar y extraer archivos. |
+| `gzip` | Comprimir en formato `.gz`. |
+| `bzip2` | Comprimir en formato `.bz2`. |
+| `>` | Sobrescribir una salida en un archivo. |
+| `>>` | Añadir información a un archivo. |
+| `<` | Leer la entrada desde un archivo. |
+| `2>` | Redireccionar errores. |
+| `\|` | Conectar comandos. |
+| `&` | Ejecutar en segundo plano. |
+| `&&` | Encadenar comandos según su resultado. |
+
+## 13. Conclusión
+
+La Clase 14 introduce herramientas que amplían las posibilidades de la terminal de Linux: permiten realizar búsquedas avanzadas, extraer información específica, empaquetar y comprimir archivos, controlar las entradas y salidas de los programas y combinar varios comandos para resolver tareas más complejas.

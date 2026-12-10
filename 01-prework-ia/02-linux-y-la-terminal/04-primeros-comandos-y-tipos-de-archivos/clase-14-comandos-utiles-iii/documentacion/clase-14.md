@@ -71,13 +71,147 @@ find ruta criterios
 | `-exec` | Ejecutar una operación con los elementos encontrados. |
 
 **Ejemplos:**
+## Comando `find` — Búsqueda avanzada en Linux
+
+Permite buscar archivos y directorios utilizando diferentes criterios: nombre, tipo, fecha, propietario, tamaño y permisos.
+
+**Sintaxis general:**
 
 ```bash
-find . -name ejercicio3
-find . -name "*.txt"
-find . -type d -name ejercicio3
-find /home/osmaily -type f -name "*.txt"
+find [ruta] [opciones] [criterios]
 ```
+
+### 1. Búsqueda por nombre
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -name my-file` | Busca `my-file` en todo el sistema. |
+| `find . -name my-file` | Busca desde el directorio actual. |
+| `find ~ -name my-file` | Busca desde el directorio personal. |
+| `find . -iname my-file` | Busca sin distinguir mayúsculas y minúsculas. |
+| `find . -not -name my-file` | Excluye elementos llamados `my-file`. |
+| `find . \! -name my-file` | Otra forma de excluir un nombre utilizando `!`. |
+| `find . -name "*.txt"` | Busca nombres que terminan en `.txt`. |
+| `find . -name my-file -delete` | Busca y elimina elementos llamados `my-file`, sin pedir confirmación. |
+
+### 2. Búsqueda por tipo
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -type d` | Busca directorios. |
+| `find / -type f` | Busca archivos regulares. |
+| `find / -type l` | Busca enlaces simbólicos. |
+| `find / -type c` | Busca dispositivos de caracteres. |
+| `find / -type b` | Busca dispositivos de bloques. |
+| `find / -type f -name my-file` | Busca únicamente archivos regulares llamados `my-file`. |
+
+### 3. Búsqueda por fecha
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -atime 1` | Archivos cuyo último acceso fue entre 24 y 48 horas atrás. |
+| `find / -mtime +2` | Archivos modificados hace al menos 3 días completos. |
+| `find / -ctime -1` | Archivos cuyos metadatos cambiaron hace menos de 24 horas. |
+| `find / -mmin -1` | Archivos modificados hace menos de un minuto. |
+| `find / -newer my-file` | Archivos modificados después de `my-file`. |
+
+**Opciones de tiempo:**
+
+- `-atime`: último acceso.
+- `-mtime`: última modificación del contenido.
+- `-ctime`: último cambio de estado o metadatos.
+- `-mmin`: modificación medida en minutos.
+- `+N`: más de N períodos completos.
+- `-N`: menos de N períodos.
+- `N`: exactamente N períodos completos.
+
+### 4. Búsqueda por propietario y grupo
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -user john` | Busca archivos y directorios pertenecientes al usuario `john`. |
+| `find / -group classroom` | Busca archivos y directorios pertenecientes al grupo `classroom`. |
+| `find ~ -user osmaily` | Busca elementos pertenecientes al usuario `osmaily` dentro de su directorio personal. |
+
+### 5. Búsqueda por tamaño
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -size 10M` | Busca elementos cuyo tamaño ocupa 10 unidades de MiB, redondeadas hacia arriba. |
+| `find / -size +10M` | Busca elementos de más de 10 MiB. |
+| `find / -size -10M` | Busca elementos cuyo tamaño se redondea a menos de 10 MiB. |
+| `find / -size 100c` | Busca elementos de exactamente 100 bytes. |
+
+**Unidades disponibles:**
+
+| Unidad | Significado |
+|---|---|
+| `c` | Bytes. |
+| `k` | Bloques de 1024 bytes (KiB). |
+| `M` | Bloques de 1024² bytes (MiB). |
+| `G` | Bloques de 1024³ bytes (GiB). |
+| `b` | Bloques de 512 bytes. |
+
+*Nota:* `-size` redondea hacia arriba al tamaño de la unidad indicada, salvo cuando se utilizan bytes (`c`).
+
+### 6. Búsqueda por permisos
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -perm 644` | Busca elementos con permisos exactamente `644`. |
+| `find / -perm -644` | Busca elementos que tienen, como mínimo, todos los permisos indicados por `644`. |
+| `find / -perm 755` | Busca elementos con permisos exactamente `755`. |
+
+**Ejemplo de permisos `644`:**
+
+- Propietario: lectura y escritura (`rw-`).
+- Grupo: lectura (`r--`).
+- Otros usuarios: lectura (`r--`).
+
+### 7. Otras opciones útiles
+
+| Comando | Descripción / Uso |
+|---|---|
+| `find / -empty` | Busca archivos vacíos y directorios vacíos. |
+| `find / -readable` | Busca elementos que el usuario actual puede leer. |
+| `find / -executable` | Busca elementos que el usuario actual puede ejecutar o, en el caso de directorios, atravesar. |
+| `find . -type f -exec ls -l {} \;` | Ejecuta `ls -l` sobre cada archivo encontrado. |
+
+**Importante sobre `-exec`:**
+
+La captura muestra `find / -exec`, pero esa expresión está incompleta. Su sintaxis necesita un comando y un terminador:
+
+```bash
+find . -type f -exec ls -l {} \;
+```
+
+- `-exec`: ejecuta el comando indicado.
+- `{}`: representa cada elemento encontrado.
+- `\;`: indica el final del comando que ejecutará `find`.
+
+### 8. Rutas utilizadas
+
+| Ruta | Significado |
+|---|---|
+| `/` | Buscar desde la raíz del sistema. |
+| `.` | Buscar desde el directorio actual. |
+| `~` | Buscar desde el directorio personal del usuario. |
+
+**Nota:** Las búsquedas desde `/` pueden mostrar errores de permisos. Para búsquedas personales, suele ser más práctico utilizar `find ~`.
+
+---
+
+### Resumen final
+
+El comando `find` permite combinar criterios para realizar búsquedas más específicas.
+
+**Ejemplo: buscar archivos `.txt` pertenecientes a un usuario:**
+
+```bash
+find /home/osmaily -type f -name "*.txt" -user osmaily
+```
+
+Este comando busca desde `/home/osmaily` únicamente archivos regulares con extensión `.txt` cuyo propietario sea `osmaily`.
 
 **Diferencia:** `locate` consulta una base de datos; `find` recorre los directorios.
 

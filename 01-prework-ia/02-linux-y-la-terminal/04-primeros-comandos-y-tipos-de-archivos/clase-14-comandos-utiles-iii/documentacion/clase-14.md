@@ -50,15 +50,18 @@ Es rápido, pero puede no encontrar archivos recientes si la base de datos todav
 
 ---
 
-## 4. Comando `find` — Buscar archivos y directorios
+## 4. Comando `find` — Búsqueda avanzada en Linux
+
+Permite buscar archivos y directorios utilizando diferentes criterios: nombre, tipo, fecha, propietario, tamaño y permisos.
+
+**Sintaxis general:**
+
+```bash
+find [ruta] [opciones] [criterios]
+```
 
 Busca archivos recorriendo directorios y aplicando criterios.
 
-**Sintaxis:**
-
-```bash
-find ruta criterios
-```
 
 | Opción | Función |
 |---|---|
@@ -71,15 +74,6 @@ find ruta criterios
 | `-exec` | Ejecutar una operación con los elementos encontrados. |
 
 **Ejemplos:**
-## Comando `find` — Búsqueda avanzada en Linux
-
-Permite buscar archivos y directorios utilizando diferentes criterios: nombre, tipo, fecha, propietario, tamaño y permisos.
-
-**Sintaxis general:**
-
-```bash
-find [ruta] [opciones] [criterios]
-```
 
 ### 1. Búsqueda por nombre
 

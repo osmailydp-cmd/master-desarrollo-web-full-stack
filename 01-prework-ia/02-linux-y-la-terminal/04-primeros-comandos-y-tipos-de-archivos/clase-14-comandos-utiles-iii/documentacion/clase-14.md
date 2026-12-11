@@ -365,6 +365,15 @@ Permiten conectar comandos: la salida estándar de uno se convierte en la entrad
 | Ordenar y seleccionar la primera columna. | `cat futbol.txt \| sort \| cut -d " " -f 1` |
 | Obtener solamente el primer resultado. | `cat futbol.txt \| sort \| cut -d " " -f 1 \| head -1` |
 
+### Ejemplos combinados de pipelines y redirecciones
+
+| Comando | Función |
+|---|---|
+| `cut -d ":" -f 1 /etc/passwd \| sort` | Extrae y ordena alfabéticamente los nombres de usuario. |
+| `cut -d ":" -f 1 /etc/passwd \| sort > usuarios.txt` | Guarda los nombres ordenados en `usuarios.txt`, reemplazando su contenido si existe. |
+
+**Diferencia:** `|` conecta comandos; `>` guarda el resultado en un archivo.
+
 **Ejemplo adicional:**
 
 ```bash

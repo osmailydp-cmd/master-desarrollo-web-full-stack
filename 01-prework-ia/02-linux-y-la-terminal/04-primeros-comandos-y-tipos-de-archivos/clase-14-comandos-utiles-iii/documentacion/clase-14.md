@@ -36,11 +36,11 @@ cut -c 1-5 archivo.txt
 
 ---
 
-## 3.  Comando `locate` — Búsqueda rápida de archivos en Linux
+## 3. Comando `locate` — Búsqueda rápida de archivos
 
-El comando `locate` busca archivos por su nombre utilizando una base de datos del sistema. Generalmente es más rápido que `find`, ya que no necesita recorrer los directorios durante cada búsqueda.
+Busca archivos por su nombre utilizando una base de datos del sistema. Generalmente es más rápido que `find`, porque no necesita recorrer los directorios durante cada búsqueda.
 
-### 1. Instalación y actualización
+### 3.1. Instalación y actualización
 
 | Comando | Descripción / Uso |
 |---|---|
@@ -48,50 +48,44 @@ El comando `locate` busca archivos por su nombre utilizando una base de datos de
 | `sudo apt-get install mlocate` | Instala el paquete `mlocate` utilizado en el tutorial. |
 | `sudo updatedb` | Actualiza la base de datos de archivos utilizada por `locate`. |
 
-**Nota:** El tutorial utiliza `mlocate`. En algunas versiones de Ubuntu se utiliza `plocate` como alternativa.
+**Nota:** El tutorial utiliza `mlocate`. En Ubuntu también se utiliza `plocate` como alternativa.
 
-### 2. Búsqueda de archivos
+### 3.2. Búsqueda de archivos
 
 | Comando | Descripción / Uso |
 |---|---|
-| `locate my-file` | Busca rutas que contengan `my-file` en su nombre o ubicación. |
-| `locate -r 'my-file$'` | Busca rutas que terminen exactamente en `my-file`. |
-| `locate -c my-file` | Cuenta las coincidencias en lugar de mostrar sus rutas. |
+| `locate my-file` | Busca rutas que contengan `my-file`. |
+| `locate -r 'my-file$'` | Busca rutas que terminen en `my-file`. |
+| `locate -c my-file` | Cuenta las coincidencias sin mostrar sus rutas. |
 | `locate -i my-file` | Busca sin distinguir mayúsculas y minúsculas. |
-| `locate -e my-file` | Muestra solamente las coincidencias que todavía existen. |
+| `locate -e my-file` | Muestra solamente coincidencias que todavía existen. |
 
-### 3. Opciones principales
+### 3.3. Opciones principales
 
 | Opción | Función |
 |---|---|
-| `-r` | Permite buscar utilizando expresiones regulares. |
+| `-r` | Permite utilizar expresiones regulares. |
 | `$` | Indica el final de la cadena en una expresión regular. |
 | `-c` | Muestra la cantidad de coincidencias. |
-| `-i` | Ignora las diferencias entre mayúsculas y minúsculas. |
-| `-e` | Comprueba que las rutas encontradas existan actualmente. |
+| `-i` | Ignora mayúsculas y minúsculas. |
+| `-e` | Comprueba que las rutas encontradas existan. |
 
-### 4. Diferencias entre `find` y `locate`
+### 3.4. Diferencias entre `find` y `locate`
 
 | Característica | `find` | `locate` |
 |---|---|---|
-| Método | Recorre los directorios. | Consulta una base de datos. |
+| Método | Recorre directorios. | Consulta una base de datos. |
 | Velocidad | Depende de los directorios examinados. | Generalmente más rápido. |
 | Archivos recientes | Puede encontrarlos inmediatamente. | Depende de la actualización de la base de datos. |
-| Criterios de búsqueda | Nombre, tipo, permisos, tamaño, fecha, propietario, etc. | Principalmente nombres y rutas. |
+| Criterios | Nombre, tipo, permisos, tamaño, fecha, propietario, etc. | Principalmente nombres y rutas. |
 
-**Importante:** Si `locate` no encuentra un archivo recién creado, puede ser necesario actualizar su base de datos utilizando `sudo updatedb`.
-
----
-
-### Resumen
-
-`locate` es útil para localizar archivos rápidamente cuando conocemos parte de su nombre. Para búsquedas más específicas por tamaño, permisos, propietario o fecha, utilizamos `find`.
+**Importante:** Si `locate` no encuentra un archivo recién creado, puede ser necesario actualizar su base de datos con `sudo updatedb`.
 
 ---
 
 ## 4. Comando `find` — Búsqueda avanzada en Linux
 
-Permite buscar archivos y directorios utilizando diferentes criterios: nombre, tipo, fecha, propietario, tamaño y permisos.
+Permite buscar archivos y directorios utilizando criterios como nombre, tipo, fecha, propietario, tamaño y permisos.
 
 **Sintaxis general:**
 
@@ -99,8 +93,7 @@ Permite buscar archivos y directorios utilizando diferentes criterios: nombre, t
 find [ruta] [opciones] [criterios]
 ```
 
-Busca archivos recorriendo directorios y aplicando criterios.
-
+### 4.1. Opciones principales
 
 | Opción | Función |
 |---|---|
@@ -112,9 +105,7 @@ Busca archivos recorriendo directorios y aplicando criterios.
 | `-L` | Seguir enlaces simbólicos durante la búsqueda. |
 | `-exec` | Ejecutar una operación con los elementos encontrados. |
 
-**Ejemplos:**
-
-### 1. Búsqueda por nombre
+### 4.2. Búsqueda por nombre
 
 | Comando | Descripción / Uso |
 |---|---|
@@ -123,11 +114,13 @@ Busca archivos recorriendo directorios y aplicando criterios.
 | `find ~ -name my-file` | Busca desde el directorio personal. |
 | `find . -iname my-file` | Busca sin distinguir mayúsculas y minúsculas. |
 | `find . -not -name my-file` | Excluye elementos llamados `my-file`. |
-| `find . \! -name my-file` | Otra forma de excluir un nombre utilizando `!`. |
+| `find . \! -name my-file` | Otra forma de excluir un nombre. |
 | `find . -name "*.txt"` | Busca nombres que terminan en `.txt`. |
 | `find . -name my-file -delete` | Busca y elimina elementos llamados `my-file`, sin pedir confirmación. |
 
-### 2. Búsqueda por tipo
+**Precaución:** La opción `-delete` elimina los elementos encontrados.
+
+### 4.3. Búsqueda por tipo
 
 | Comando | Descripción / Uso |
 |---|---|
@@ -136,15 +129,15 @@ Busca archivos recorriendo directorios y aplicando criterios.
 | `find / -type l` | Busca enlaces simbólicos. |
 | `find / -type c` | Busca dispositivos de caracteres. |
 | `find / -type b` | Busca dispositivos de bloques. |
-| `find / -type f -name my-file` | Busca únicamente archivos regulares llamados `my-file`. |
+| `find / -type f -name my-file` | Busca archivos regulares llamados `my-file`. |
 
-### 3. Búsqueda por fecha
+### 4.4. Búsqueda por fecha
 
 | Comando | Descripción / Uso |
 |---|---|
 | `find / -atime 1` | Archivos cuyo último acceso fue entre 24 y 48 horas atrás. |
-| `find / -mtime +2` | Archivos modificados hace al menos 3 días completos. |
-| `find / -ctime -1` | Archivos cuyos metadatos cambiaron hace menos de 24 horas. |
+| `find / -mtime +2` | Archivos modificados hace al menos tres días completos. |
+| `find / -ctime -1` | Archivos cuyo estado cambió hace menos de 24 horas. |
 | `find / -mmin -1` | Archivos modificados hace menos de un minuto. |
 | `find / -newer my-file` | Archivos modificados después de `my-file`. |
 
@@ -158,21 +151,21 @@ Busca archivos recorriendo directorios y aplicando criterios.
 - `-N`: menos de N períodos.
 - `N`: exactamente N períodos completos.
 
-### 4. Búsqueda por propietario y grupo
+### 4.5. Búsqueda por propietario y grupo
 
 | Comando | Descripción / Uso |
 |---|---|
-| `find / -user john` | Busca archivos y directorios pertenecientes al usuario `john`. |
-| `find / -group classroom` | Busca archivos y directorios pertenecientes al grupo `classroom`. |
-| `find ~ -user osmaily` | Busca elementos pertenecientes al usuario `osmaily` dentro de su directorio personal. |
+| `find / -user john` | Busca elementos pertenecientes al usuario `john`. |
+| `find / -group classroom` | Busca elementos pertenecientes al grupo `classroom`. |
+| `find ~ -user osmaily` | Busca elementos de `osmaily` en su directorio personal. |
 
-### 5. Búsqueda por tamaño
+### 4.6. Búsqueda por tamaño
 
 | Comando | Descripción / Uso |
 |---|---|
-| `find / -size 10M` | Busca elementos cuyo tamaño ocupa 10 unidades de MiB, redondeadas hacia arriba. |
-| `find / -size +10M` | Busca elementos de más de 10 MiB. |
-| `find / -size -10M` | Busca elementos cuyo tamaño se redondea a menos de 10 MiB. |
+| `find / -size 10M` | Busca tamaños que se redondean a 10 MiB. |
+| `find / -size +10M` | Busca tamaños que superan 10 unidades completas de MiB. |
+| `find / -size -10M` | Busca tamaños inferiores a 10 unidades de MiB, según el redondeo. |
 | `find / -size 100c` | Busca elementos de exactamente 100 bytes. |
 
 **Unidades disponibles:**
@@ -185,15 +178,15 @@ Busca archivos recorriendo directorios y aplicando criterios.
 | `G` | Bloques de 1024³ bytes (GiB). |
 | `b` | Bloques de 512 bytes. |
 
-*Nota:* `-size` redondea hacia arriba al tamaño de la unidad indicada, salvo cuando se utilizan bytes (`c`).
+**Nota:** `-size` redondea hacia arriba según la unidad utilizada, excepto cuando se indican bytes (`c`).
 
-### 6. Búsqueda por permisos
+### 4.7. Búsqueda por permisos
 
 | Comando | Descripción / Uso |
 |---|---|
-| `find / -perm 644` | Busca elementos con permisos exactamente `644`. |
-| `find / -perm -644` | Busca elementos que tienen, como mínimo, todos los permisos indicados por `644`. |
-| `find / -perm 755` | Busca elementos con permisos exactamente `755`. |
+| `find / -perm 644` | Busca permisos exactamente `644`. |
+| `find / -perm -644` | Busca elementos que tengan todos los permisos incluidos en `644`. |
+| `find / -perm 755` | Busca permisos exactamente `755`. |
 
 **Ejemplo de permisos `644`:**
 
@@ -201,52 +194,40 @@ Busca archivos recorriendo directorios y aplicando criterios.
 - Grupo: lectura (`r--`).
 - Otros usuarios: lectura (`r--`).
 
-### 7. Otras opciones útiles
+### 4.8. Otras opciones útiles
 
 | Comando | Descripción / Uso |
 |---|---|
-| `find / -empty` | Busca archivos vacíos y directorios vacíos. |
+| `find / -empty` | Busca archivos y directorios vacíos. |
 | `find / -readable` | Busca elementos que el usuario actual puede leer. |
-| `find / -executable` | Busca elementos que el usuario actual puede ejecutar o, en el caso de directorios, atravesar. |
+| `find / -executable` | Busca elementos ejecutables o directorios que se pueden atravesar. |
 | `find . -type f -exec ls -l {} \;` | Ejecuta `ls -l` sobre cada archivo encontrado. |
 
-**Importante sobre `-exec`:**
-
-La captura muestra `find / -exec`, pero esa expresión está incompleta. Su sintaxis necesita un comando y un terminador:
+**Sintaxis de `-exec`:**
 
 ```bash
 find . -type f -exec ls -l {} \;
 ```
 
-- `-exec`: ejecuta el comando indicado.
+- `-exec`: ejecuta un comando.
 - `{}`: representa cada elemento encontrado.
-- `\;`: indica el final del comando que ejecutará `find`.
+- `\;`: indica el final del comando.
 
-### 8. Rutas utilizadas
+### 4.9. Rutas utilizadas
 
 | Ruta | Significado |
 |---|---|
 | `/` | Buscar desde la raíz del sistema. |
 | `.` | Buscar desde el directorio actual. |
-| `~` | Buscar desde el directorio personal del usuario. |
+| `~` | Buscar desde el directorio personal. |
 
-**Nota:** Las búsquedas desde `/` pueden mostrar errores de permisos. Para búsquedas personales, suele ser más práctico utilizar `find ~`.
-
----
-
-### Resumen final
-
-El comando `find` permite combinar criterios para realizar búsquedas más específicas.
-
-**Ejemplo: buscar archivos `.txt` pertenecientes a un usuario:**
+**Ejemplo de búsqueda combinada:**
 
 ```bash
 find /home/osmaily -type f -name "*.txt" -user osmaily
 ```
 
-Este comando busca desde `/home/osmaily` únicamente archivos regulares con extensión `.txt` cuyo propietario sea `osmaily`.
-
-**Diferencia:** `locate` consulta una base de datos; `find` recorre los directorios.
+Busca archivos `.txt` pertenecientes a `osmaily`.
 
 ---
 
@@ -278,13 +259,13 @@ Agrupa varios archivos o directorios en un solo paquete. También puede combinar
 | Crear `.tar.bz2` | `tar -cjvf paquete.tar.bz2 directorio/` |
 | Extraer `.tar.bz2` | `tar -xjvf paquete.tar.bz2` |
 
-**Importante:** `tar` sin compresión empaqueta archivos; las opciones `-z` y `-j` permiten comprimir el contenido.
+**Importante:** `tar` sin compresión empaqueta archivos; `-z` y `-j` permiten comprimirlos.
 
 ---
 
 ## 6. Compresión — `gzip`, `bzip2` y ZIP
 
-### `gzip`
+### 6.1. `gzip`
 
 Comprime archivos individuales con extensión `.gz`.
 
@@ -294,7 +275,7 @@ Comprime archivos individuales con extensión `.gz`.
 | `gzip -l archivo.gz` | Consultar información de compresión. |
 | `gzip -d archivo.gz` | Descomprimir. |
 
-### `bzip2`
+### 6.2. `bzip2`
 
 Comprime archivos individuales con extensión `.bz2`.
 
@@ -304,7 +285,7 @@ Comprime archivos individuales con extensión `.bz2`.
 | `bzip2 -t archivo.bz2` | Comprobar la integridad. |
 | `bzip2 -d archivo.bz2` | Descomprimir. |
 
-**ZIP:** aparece en el índice de la clase, aunque el PDF no desarrolla sus comandos específicos.
+**ZIP:** aparece en el índice del material, aunque el PDF no desarrolla comandos específicos de este formato.
 
 ---
 
@@ -324,16 +305,16 @@ Permite enviar los datos de un comando hacia archivos u otros destinos.
 
 | Operador | Función | Ejemplo |
 |---|---|---|
-| `>` | Guardar la salida, sobrescribiendo el archivo. | `ls -l > listado.txt` |
+| `>` | Guardar la salida sobrescribiendo el archivo. | `ls -l > listado.txt` |
 | `>>` | Añadir la salida al final del archivo. | `df -h >> listado.txt` |
 | `<` | Utilizar un archivo como entrada. | `wc < listado.txt` |
 | `2>` | Redireccionar errores. | `comando 2> errores.txt` |
-| `2>&1` | Enviar errores al destino de la salida estándar. | `comando 2>&1` |
+| `2>&1` | Enviar errores al mismo destino que la salida estándar. | `comando 2>&1` |
 
-**Diferencia fundamental:**
+**Diferencia:**
 
 - `>` reemplaza el contenido anterior.
-- `>>` conserva el contenido y agrega información.
+- `>>` conserva el contenido y añade información.
 
 ### Descartar información
 
@@ -348,9 +329,9 @@ comando 2> /dev/null
 
 ## 8. Pipelines — Tuberías `|`
 
-Permiten conectar varios comandos: la salida de uno se convierte en la entrada del siguiente.
+Permiten conectar comandos: la salida estándar de uno se convierte en la entrada estándar del siguiente.
 
-| ¿Qué queremos hacer? | Comando |
+| Operación | Comando |
 |---|---|
 | Mostrar un listado por páginas. | `ls -ltr \| more` |
 | Filtrar archivos por un texto. | `ls -ltr \| grep futbol` |
@@ -359,29 +340,25 @@ Permiten conectar varios comandos: la salida de uno se convierte en la entrada d
 | Ordenar y seleccionar la primera columna. | `cat futbol.txt \| sort \| cut -d " " -f 1` |
 | Obtener solamente el primer resultado. | `cat futbol.txt \| sort \| cut -d " " -f 1 \| head -1` |
 
-Ejemplo adicional:
+**Ejemplo adicional:**
 
 ```bash
 cat archivo.txt | wc
 ```
 
-Permite contar las líneas, palabras y bytes del contenido recibido.
-
-**Símbolo utilizado:** `|`
+Cuenta líneas, palabras y bytes de los datos recibidos.
 
 ---
 
 ## 9. Ejecutar comandos en segundo plano — `&`
 
-Permite iniciar un comando sin mantener ocupada la terminal.
-
-**Ejemplo:**
+Permite iniciar un comando en segundo plano y continuar utilizando la terminal.
 
 ```bash
 firefox &
 ```
 
-Inicia Firefox en segundo plano y permite continuar utilizando la terminal.
+Inicia Firefox en segundo plano.
 
 ---
 
@@ -389,9 +366,7 @@ Inicia Firefox en segundo plano y permite continuar utilizando la terminal.
 
 Permite encadenar comandos en una misma línea.
 
-El siguiente comando se ejecuta únicamente si el anterior termina correctamente.
-
-**Ejemplo:**
+El siguiente comando se ejecuta solamente si el anterior termina correctamente.
 
 ```bash
 ls -ltr && cat futbol.txt && df -h
@@ -409,19 +384,68 @@ ls -ltr && cat futbol.txt && df -h
 
 ## 11. Otros comandos incluidos en el material
 
-El PDF también repasa herramientas estudiadas anteriormente.
+El PDF también repasa herramientas estudiadas anteriormente e incluye el comando `whereis`.
+
+### 11.1. Comando `whereis` — Localizar ejecutables
+
+Permite localizar archivos binarios, páginas del manual y archivos de código fuente asociados a un programa.
+
+**Sintaxis:**
+
+```bash
+whereis [opciones] nombre_programa
+```
+
+| Comando | Descripción / Uso |
+|---|---|
+| `whereis firefox` | Busca ejecutables y archivos relacionados con Firefox. |
+| `whereis bash` | Busca las ubicaciones asociadas a Bash. |
+| `whereis -b firefox` | Busca únicamente archivos binarios. |
+| `whereis -m bash` | Busca páginas del manual de Bash. |
+| `whereis -s bash` | Busca archivos de código fuente, si están disponibles. |
+
+**Opciones principales:**
+
+| Opción | Función |
+|---|---|
+| `-b` | Buscar archivos binarios. |
+| `-m` | Buscar páginas del manual. |
+| `-s` | Buscar archivos de código fuente. |
+
+**Ejemplo:**
+
+```bash
+whereis firefox
+```
+
+Posible resultado:
+
+```text
+firefox: /usr/bin/firefox
+```
+
+*El resultado puede variar según la instalación.*
+
+### 11.2. Diferencias entre `find`, `locate` y `whereis`
+
+| Comando | Uso principal |
+|---|---|
+| `find` | Buscar archivos y directorios utilizando criterios específicos. |
+| `locate` | Localizar rápidamente nombres y rutas mediante una base de datos. |
+| `whereis` | Localizar ejecutables, manuales y archivos fuente de programas. |
+
+### 11.3. Otros comandos de repaso
 
 | Comando | Función |
 |---|---|
 | `grep` | Buscar texto mediante patrones. |
 | `sort` | Ordenar líneas de texto. |
 | `less` | Visualizar archivos y desplazarse por ellos. |
-| `whereis` | Localizar ejecutables y archivos relacionados. |
 | `tree -L 3` | Mostrar un árbol limitado a tres niveles. |
 | `cat -n` | Mostrar líneas numeradas. |
 | `wc -m` | Contar caracteres. |
 
-### Opciones destacadas de `grep`
+### 11.4. Opciones destacadas de `grep`
 
 | Opción | Función |
 |---|---|
@@ -441,6 +465,7 @@ El PDF también repasa herramientas estudiadas anteriormente.
 | `cut` | Extraer campos y caracteres. |
 | `locate` | Buscar nombres rápidamente. |
 | `find` | Buscar archivos con criterios. |
+| `whereis` | Localizar ejecutables y archivos relacionados. |
 | `tar` | Empaquetar y extraer archivos. |
 | `gzip` | Comprimir en formato `.gz`. |
 | `bzip2` | Comprimir en formato `.bz2`. |
@@ -452,6 +477,8 @@ El PDF también repasa herramientas estudiadas anteriormente.
 | `&` | Ejecutar en segundo plano. |
 | `&&` | Encadenar comandos según su resultado. |
 
+---
+
 ## 13. Conclusión
 
-La Clase 14 introduce herramientas que amplían las posibilidades de la terminal de Linux: permiten realizar búsquedas avanzadas, extraer información específica, empaquetar y comprimir archivos, controlar las entradas y salidas de los programas y combinar varios comandos para resolver tareas más complejas.
+La Clase 14 introduce herramientas que amplían las posibilidades de la terminal de Linux: permiten realizar búsquedas avanzadas, localizar ejecutables, extraer información específica, empaquetar y comprimir archivos, controlar las entradas y salidas de los programas y combinar varios comandos para resolver tareas más complejas.

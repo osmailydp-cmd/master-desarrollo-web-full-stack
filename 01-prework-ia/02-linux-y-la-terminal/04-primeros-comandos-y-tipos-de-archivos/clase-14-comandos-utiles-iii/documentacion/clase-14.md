@@ -46,7 +46,7 @@ Busca archivos por su nombre utilizando una base de datos del sistema. Generalme
 |---|---|
 | `sudo apt-get update` | Actualiza la lista de paquetes disponibles. |
 | `sudo apt-get install mlocate` | Instala el paquete `mlocate` utilizado en el tutorial. |
-| `sudo updatedb` | Actualiza la base de datos de archivos utilizada por `locate`. |
+| `sudo updatedb` | Actualiza la base de datos utilizada por `locate`. |
 
 **Nota:** El tutorial utiliza `mlocate`. En Ubuntu también se utiliza `plocate` como alternativa.
 
@@ -56,7 +56,7 @@ Busca archivos por su nombre utilizando una base de datos del sistema. Generalme
 |---|---|
 | `locate my-file` | Busca rutas que contengan `my-file`. |
 | `locate -r 'my-file$'` | Busca rutas que terminen en `my-file`. |
-| `locate -c my-file` | Cuenta las coincidencias sin mostrar sus rutas. |
+| `locate -c my-file` | Cuenta las coincidencias sin mostrar las rutas. |
 | `locate -i my-file` | Busca sin distinguir mayúsculas y minúsculas. |
 | `locate -e my-file` | Muestra solamente coincidencias que todavía existen. |
 
@@ -233,9 +233,9 @@ Busca archivos `.txt` pertenecientes a `osmaily`.
 
 ## 5. Comando `tar` — Empaquetar y comprimir
 
-Agrupa varios archivos o directorios en un solo paquete. También puede combinar el empaquetado con compresión.
+Agrupa archivos y directorios en un único paquete. El formato `.tar` no comprime por sí solo, pero puede combinarse con gzip o bzip2.
 
-### Opciones principales
+### 5.1. Opciones principales
 
 | Opción | Función |
 |---|---|
@@ -243,31 +243,44 @@ Agrupa varios archivos o directorios en un solo paquete. También puede combinar
 | `-x` | Extraer archivos. |
 | `-t` | Listar el contenido. |
 | `-v` | Mostrar detalles de la operación. |
-| `-f` | Indicar el archivo del paquete. |
-| `-z` | Utilizar compresión gzip. |
-| `-j` | Utilizar compresión bzip2. |
+| `-f` | Indicar el nombre del paquete. |
+| `-z` | Comprimir o descomprimir con gzip. |
+| `-j` | Comprimir o descomprimir con bzip2. |
 
-### Ejemplos según el formato
+### 5.2. Empaquetar sin comprimir — `.tar`
 
-| Operación | Comando |
+| Comando | Función |
 |---|---|
-| Crear `.tar` | `tar -cvf paquete.tar directorio/` |
-| Listar contenido | `tar -tvf paquete.tar` |
-| Extraer `.tar` | `tar -xvf paquete.tar` |
-| Crear `.tar.gz` | `tar -czvf paquete.tar.gz directorio/` |
-| Extraer `.tar.gz` | `tar -xzvf paquete.tar.gz` |
-| Crear `.tar.bz2` | `tar -cjvf paquete.tar.bz2 directorio/` |
-| Extraer `.tar.bz2` | `tar -xjvf paquete.tar.bz2` |
+| `tar -cvf paquete.tar archivo1 archivo2` | Empaquetar varios archivos. |
+| `tar -cvf paquete.tar directorio/` | Empaquetar un directorio completo. |
+| `tar -tvf paquete.tar` | Mostrar el contenido del paquete. |
+| `tar -xvf paquete.tar` | Extraer su contenido. |
 
-**Importante:** `tar` sin compresión empaqueta archivos; `-z` y `-j` permiten comprimirlos.
+### 5.3. Empaquetar y comprimir con gzip — `.tar.gz`
+
+| Comando | Función |
+|---|---|
+| `tar -czvf paquete.tar.gz archivo1 archivo2` | Empaquetar y comprimir varios archivos. |
+| `tar -czvf paquete.tar.gz directorio/` | Empaquetar y comprimir un directorio. |
+| `tar -xzvf paquete.tar.gz` | Descomprimir y extraer el contenido. |
+
+### 5.4. Empaquetar y comprimir con bzip2 — `.tar.bz2`
+
+| Comando | Función |
+|---|---|
+| `tar -cjvf paquete.tar.bz2 archivo1 archivo2` | Empaquetar y comprimir varios archivos. |
+| `tar -cjvf paquete.tar.bz2 directorio/` | Empaquetar y comprimir un directorio. |
+| `tar -xjvf paquete.tar.bz2` | Descomprimir y extraer el contenido. |
+
+**Importante:** Al extraer un paquete, pueden sobrescribirse archivos existentes con los mismos nombres.
 
 ---
 
 ## 6. Compresión — `gzip`, `bzip2` y ZIP
 
-### 6.1. `gzip`
+### 6.1. `gzip` — Comprimir archivos
 
-Comprime archivos individuales con extensión `.gz`.
+Comprime archivos individuales en formato `.gz`, sin agrupar varios archivos.
 
 | Comando | Función |
 |---|---|
@@ -275,15 +288,27 @@ Comprime archivos individuales con extensión `.gz`.
 | `gzip -l archivo.gz` | Consultar información de compresión. |
 | `gzip -d archivo.gz` | Descomprimir. |
 
-### 6.2. `bzip2`
+### 6.2. `bzip2` — Comprimir archivos
 
-Comprime archivos individuales con extensión `.bz2`.
+Comprime archivos individuales en formato `.bz2`.
 
 | Comando | Función |
 |---|---|
-| `bzip2 -z archivo` | Comprimir. |
-| `bzip2 -t archivo.bz2` | Comprobar la integridad. |
+| `bzip2 -z archivo` | Comprimir un archivo. |
+| `bzip2 -t archivo.bz2` | Comprobar su integridad. |
 | `bzip2 -d archivo.bz2` | Descomprimir. |
+
+**Nota:** Si `bzip2 -t` verifica correctamente el archivo, normalmente no muestra ningún mensaje.
+
+### 6.3. Diferencias entre formatos
+
+| Formato | Función |
+|---|---|
+| `.tar` | Empaqueta sin comprimir. |
+| `.gz` | Comprime un archivo con gzip. |
+| `.bz2` | Comprime un archivo con bzip2. |
+| `.tar.gz` | Empaqueta y comprime con gzip. |
+| `.tar.bz2` | Empaqueta y comprime con bzip2. |
 
 **ZIP:** aparece en el índice del material, aunque el PDF no desarrolla comandos específicos de este formato.
 
@@ -469,6 +494,8 @@ firefox: /usr/bin/firefox
 | `tar` | Empaquetar y extraer archivos. |
 | `gzip` | Comprimir en formato `.gz`. |
 | `bzip2` | Comprimir en formato `.bz2`. |
+| `tar.gz` | Empaquetar y comprimir con gzip. |
+| `tar.bz2` | Empaquetar y comprimir con bzip2. |
 | `>` | Sobrescribir una salida en un archivo. |
 | `>>` | Añadir información a un archivo. |
 | `<` | Leer la entrada desde un archivo. |

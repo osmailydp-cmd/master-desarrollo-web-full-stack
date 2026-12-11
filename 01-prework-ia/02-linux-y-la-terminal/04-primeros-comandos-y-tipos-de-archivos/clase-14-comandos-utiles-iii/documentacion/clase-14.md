@@ -414,6 +414,25 @@ ls -ltr && cat futbol.txt && df -h
 | `&&` | Ejecuta el siguiente comando si el anterior tuvo éxito. |
 | `&` | Ejecuta un comando en segundo plano. |
 
+### Ejemplo de encadenamiento con `&&`
+
+```bash
+mkdir prueba && touch ./prueba/prueba.txt
+```
+
+Crea el directorio `prueba` y, si la operación se completa correctamente, crea dentro el archivo `prueba.txt`.
+
+**Verificación:**
+
+```bash
+tree prueba
+```
+
+```text
+prueba
+└── prueba.txt
+```
+
 ---
 
 ## 11. Otros comandos incluidos en el material

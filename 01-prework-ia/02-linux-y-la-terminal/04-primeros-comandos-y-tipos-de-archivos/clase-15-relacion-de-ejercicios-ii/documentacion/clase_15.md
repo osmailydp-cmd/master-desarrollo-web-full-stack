@@ -1,0 +1,79 @@
+# LyT Clase 15 — Relación de ejercicios II
+
+## 1. Introducción
+
+En esta clase se resolverán tres ejercicios prácticos para aplicar los comandos estudiados en el módulo **Linux y la Terminal**.
+
+**Repositorio:** https://github.com/ConquerBlocks/conquerblocks-linux-terminal
+
+**Material:** [Relación de ejercicios II](https://github.com/ConquerBlocks/conquerblocks-linux-terminal/blob/master/01_clases/LyT%20Clase%2015%20-%20Relaci%C3%B3n%20de%20ejercicios%20II.md)
+
+**Usuario de Ubuntu:** `osmaily`
+
+---
+
+## 2. Ejercicio 1 — Operaciones con el contenido de un fichero
+
+### Preparación
+
+- [ ] Situarse en `/home/osmaily`.
+- [ ] Crear el directorio `ejercicio1`.
+- [ ] Acceder mediante direccionamiento relativo.
+- [ ] Crear un fichero de texto utilizando `nano` con el siguiente contenido:
+
+```text
+Nombre;MME;SOM;REDES;APLOF;FOL
+Miguel;6;5;7;8;9
+Antonio;3;4;2;6;7
+Luis;8;8;7;9;9
+Sara;2;3;5;6;1
+Maria;6;7;5;8;8
+```
+
+### Actividades
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 1.1. Ordenar alfabéticamente las líneas y guardarlas en `orden.txt`. | Pendiente |
+| ☐ | 1.2. Extraer las columnas 1 y 5 en `notas_aplof.txt`. | Pendiente |
+| ☐ | 1.3. Extraer las columnas 1 y 4 en `notas_redes.txt`. | Pendiente |
+| ☐ | 1.4. Extraer las columnas 1 y 6 en `notas_fol.txt`. | Pendiente |
+| ☐ | 1.5. Extraer las columnas 1, 2 y 3, mostrando únicamente las notas de Miguel, en `notas_miguel.txt`. | Pendiente |
+| ☐ | 1.6. Mostrar las líneas que contienen `Antonio` en todos los archivos `.txt`. | Pendiente |
+| ☐ | 1.7. Contar líneas, palabras y caracteres de todos los archivos `.txt`. | Pendiente |
+
+---
+
+## 3. Ejercicio 2 — Información sobre usuarios y grupos
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 2.1. Mostrar `/etc/passwd` de forma paginada. | Pendiente |
+| ☐ | 2.2. Mostrar nombre de usuario, UID y shell de inicio. | Pendiente |
+| ☐ | 2.3. Contar los usuarios registrados en `/etc/passwd` utilizando filtros y `wc`. | Pendiente |
+| ☐ | 2.4. Contar los grupos registrados en el sistema. | Pendiente |
+| ☐ | 2.5. Mostrar únicamente el nombre y el GID de cada grupo. | Pendiente |
+| ☐ | 2.6. Mostrar los miembros secundarios del grupo `osmaily`. | Pendiente |
+
+---
+
+## 4. Ejercicio 3 — Comandos
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 3.1. Localizar el ejecutable `nano`. | Pendiente |
+| ☐ | 3.2. Desde `/home/osmaily`, listar `/etc/init.d` con una ruta relativa, esperar 3 segundos y mostrar el árbol de `/etc/rc2.d`, utilizando permisos de superusuario. Todo en una misma línea. | Pendiente |
+| ☐ | 3.3. Contar los archivos del directorio `/etc` que terminan en `.conf`, utilizando tuberías y redirecciones. | Pendiente |
+| ☐ | 3.4. Crear `volcado.txt` con la cantidad de archivos de `/var/log` que terminan en `.log`. | Pendiente |
+
+---
+
+## 5. Registro de progreso
+
+| Ejercicio | Tema | Estado |
+|---|---|---|
+| 1 | Operaciones con archivos de texto | Pendiente |
+| 2 | Información de usuarios y grupos | Pendiente |
+| 3 | Búsquedas, comandos y redirecciones | Pendiente |
+
+**Estado de la clase: En proceso.**

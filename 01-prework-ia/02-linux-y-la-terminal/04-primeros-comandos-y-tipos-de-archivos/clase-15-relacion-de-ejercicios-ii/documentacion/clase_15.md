@@ -14,12 +14,18 @@ En esta clase se resolverán tres ejercicios prácticos para aplicar los comando
 
 ## 2. Ejercicio 1 — Operaciones con el contenido de un fichero
 
-### Preparación
+### Preparación 
 
-- [ ] Situarse en `/home/osmaily`.
-- [ ] Crear el directorio `ejercicio1`.
-- [ ] Acceder mediante direccionamiento relativo.
-- [ ] Crear un fichero de texto utilizando `nano` con el siguiente contenido:
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☑ | Situarse en `/home/osmaily`. | `cd ~` |
+| ☑ | Comprobar el directorio actual. | `pwd` |
+| ☑ | Crear el directorio `ejercicio1`. | `mkdir ejercicio1` |
+| ☑ | Acceder mediante direccionamiento relativo. | `cd ejercicio1/` |
+| ☑ | Crear un fichero de texto con el siguiente contenido utilizando `nano`. | `nano texto.txt` |
+| ☑ | Comprobar el contenido del fichero creado. | `cat texto.txt` |
+
+**Contenido del fichero `texto.txt`:**
 
 ```text
 Nombre;MME;SOM;REDES;APLOF;FOL
@@ -29,6 +35,8 @@ Luis;8;8;7;9;9
 Sara;2;3;5;6;1
 Maria;6;7;5;8;8
 ```
+
+**Estado: Preparación completada y verificada.**
 
 ### Actividades
 

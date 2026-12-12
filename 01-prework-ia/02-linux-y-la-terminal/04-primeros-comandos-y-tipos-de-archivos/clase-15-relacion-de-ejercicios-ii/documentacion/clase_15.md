@@ -38,17 +38,31 @@ Maria;6;7;5;8;8
 
 **Estado: Preparación completada y verificada.**
 
-### Actividades
+### Actividades — Ejercicio 1
 
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | 1.1. Ordenar alfabéticamente las líneas y guardarlas en `orden.txt`. | Pendiente |
-| ☐ | 1.2. Extraer las columnas 1 y 5 en `notas_aplof.txt`. | Pendiente |
-| ☐ | 1.3. Extraer las columnas 1 y 4 en `notas_redes.txt`. | Pendiente |
-| ☐ | 1.4. Extraer las columnas 1 y 6 en `notas_fol.txt`. | Pendiente |
-| ☐ | 1.5. Extraer las columnas 1, 2 y 3, mostrando únicamente las notas de Miguel, en `notas_miguel.txt`. | Pendiente |
-| ☐ | 1.6. Mostrar las líneas que contienen `Antonio` en todos los archivos `.txt`. | Pendiente |
-| ☐ | 1.7. Contar líneas, palabras y caracteres de todos los archivos `.txt`. | Pendiente |
+| ☑ | **1.1.** Ordenar alfabéticamente las líneas y guardarlas en `orden.txt`. | `sort texto.txt > orden.txt && cat orden.txt` |
+| ☑ | **1.2.** Extraer las columnas 1 y 5 en `notas_aplof.txt`. | `cut -d ";" -f 1,5 texto.txt > notas_aplof.txt && cat notas_aplof.txt` |
+| ☑ | **1.3.** Extraer las columnas 1 y 4 en `notas_redes.txt`. | `cut -d ";" -f 1,4 texto.txt > notas_redes.txt && cat notas_redes.txt` |
+| ☑ | **1.4.** Extraer las columnas 1 y 6 en `notas_fol.txt`. | `cut -d ";" -f 1,6 texto.txt > notas_fol.txt && cat notas_fol.txt` |
+| ☑ | **1.5.** Extraer las columnas 1, 2 y 3, mostrando únicamente las notas de Miguel, en `notas_miguel.txt`. | `grep "^Miguel;" texto.txt \| cut -d ";" -f 1-3 > notas_miguel.txt && cat notas_miguel.txt` |
+| ☑ | **1.6.** Mostrar las líneas que contienen `Antonio` en todos los archivos `.txt`. | `grep "Antonio" *.txt` |
+| ☑ | **1.7.** Contar líneas, palabras y caracteres de todos los archivos `.txt`. | `wc -lwm *.txt` |
+
+**Resultado de 1.5:**
+
+```text
+Miguel;6;5
+```
+
+**Resultado de 1.7:**
+
+```text
+31  31  395 total
+```
+
+**Estado: Ejercicio 1 completado y verificado (7/7 actividades).**
 
 ---
 

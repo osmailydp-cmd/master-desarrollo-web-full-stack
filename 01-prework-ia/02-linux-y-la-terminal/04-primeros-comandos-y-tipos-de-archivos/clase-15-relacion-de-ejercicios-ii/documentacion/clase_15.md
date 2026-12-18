@@ -90,21 +90,20 @@ Miguel;6;5
 
 ## 4. Ejercicio 3 — Comandos
 
+### Ejercicio 3 — Comandos
+
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | 3.1. Localizar el ejecutable `nano`. | Pendiente |
-| ☐ | 3.2. Desde `/home/osmaily`, listar `/etc/init.d` con una ruta relativa, esperar 3 segundos y mostrar el árbol de `/etc/rc2.d`, utilizando permisos de superusuario. Todo en una misma línea. | Pendiente |
-| ☐ | 3.3. Contar los archivos del directorio `/etc` que terminan en `.conf`, utilizando tuberías y redirecciones. | Pendiente |
-| ☐ | 3.4. Crear `volcado.txt` con la cantidad de archivos de `/var/log` que terminan en `.log`. | Pendiente |
+| ☑ | **3.1.** Localizar la ubicación del programa ejecutable `nano`. | `whereis nano` |
+| ☑ | **3.2.** Desde `/home/osmaily`, listar `/etc/init.d` mediante ruta relativa como superusuario, esperar 3 segundos y mostrar el árbol de `/etc/rc2.d` como superusuario, todo en una misma línea. | `cd /home/osmaily && sudo ls ../../etc/init.d && sleep 3 && sudo tree ../../etc/rc2.d` |
+| ☑ | **3.3.** Contar los archivos de `/etc` que terminan en `.conf`, utilizando tuberías y redirecciones. | `ls -1 /etc/*.conf \| wc -l > informacion.txt && cat informacion.txt` |
+| ☑ | **3.4.** Crear `volcado.txt` con la cantidad de archivos de `/var/log` que terminan en `.log`. | `ls -l /var/log/*.log \| wc -l > volcado.txt && cat volcado.txt` |
 
----
+**Resultados verificados:**
 
-## 5. Registro de progreso
+- **3.1:** ejecutable `nano` localizado en `/usr/bin/nano`.
+- **3.2:** listado de `/etc/init.d` y árbol de `/etc/rc2.d` generados correctamente; el árbol mostró **24 enlaces simbólicos**.
+- **3.3:** **34** archivos `.conf`.
+- **3.4:** **11** archivos `.log`.
 
-| Ejercicio | Tema | Estado |
-|---|---|---|
-| 1 | Operaciones con archivos de texto | Pendiente |
-| 2 | Información de usuarios y grupos | Pendiente |
-| 3 | Búsquedas, comandos y redirecciones | Pendiente |
-
-**Estado de la clase: En proceso.**
+**Estado: Ejercicio 3 completado y verificado (4/4 actividades).**

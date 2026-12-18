@@ -70,12 +70,21 @@ Miguel;6;5
 
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | 2.1. Mostrar `/etc/passwd` de forma paginada. | Pendiente |
-| ☐ | 2.2. Mostrar nombre de usuario, UID y shell de inicio. | Pendiente |
-| ☐ | 2.3. Contar los usuarios registrados en `/etc/passwd` utilizando filtros y `wc`. | Pendiente |
-| ☐ | 2.4. Contar los grupos registrados en el sistema. | Pendiente |
-| ☐ | 2.5. Mostrar únicamente el nombre y el GID de cada grupo. | Pendiente |
-| ☐ | 2.6. Mostrar los miembros secundarios del grupo `osmaily`. | Pendiente |
+| ☑ | **2.1.** Mostrar `/etc/passwd` de forma paginada. | `more -n 5 /etc/passwd` |
+| ☑ | **2.2.** Mostrar nombre de usuario, UID y shell de inicio de cada usuario. | `cut -d ":" -f 1,3,7 /etc/passwd` |
+| ☑ | **2.3.** Contar los usuarios registrados en `/etc/passwd` utilizando filtros y `wc`. | `cut -d ":" -f 1 /etc/passwd \| wc -l` |
+| ☑ | **2.4.** Contar los grupos registrados en el sistema. | `wc -l /etc/group` |
+| ☑ | **2.5.** Mostrar únicamente el nombre y GID de cada grupo. | `cut -d ":" -f 1,3 /etc/group` |
+| ☑ | **2.6.** Mostrar los miembros secundarios del grupo `osmaily`. | `grep 'osmaily:' /etc/group \| cut -d ":" -f 4` |
+
+**Resultados verificados:**
+
+- **Usuarios registrados:** 49.
+- **Grupos registrados:** 78.
+- **Usuario `osmaily`:** `osmaily:1000:/bin/bash`.
+- **Grupo `osmaily`:** sin miembros secundarios registrados (cuarto campo vacío).
+
+**Estado: Ejercicio 2 completado y verificado (6/6 actividades).**
 
 ---
 

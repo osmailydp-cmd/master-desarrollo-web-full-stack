@@ -17,7 +17,7 @@
 | 12 | Comandos útiles II | [Ver clase](clase-12-comandos-utiles-ii/documentacion/clase-12.md) |
 | 13 | Relación de ejercicios I | [Ver clase](clase-13-relacion-de-ejercicios-i/documentacion/clase-13.md) |
 | 14 | Comandos útiles III | [Ver clase](clase-14-comandos-utiles-iii/documentacion/clase-14.md) |
-| 15 | Relación de ejercicios II | [Ver clase](clase-15-relacion-de-ejercicios-ii/documentacion/clase-15.md) |
+| 15 | Relación de ejercicios II | [Ver clase](clase-15-relacion-de-ejercicios-ii/documentacion/clase_15.md) |
 
 ## Seguimiento
 

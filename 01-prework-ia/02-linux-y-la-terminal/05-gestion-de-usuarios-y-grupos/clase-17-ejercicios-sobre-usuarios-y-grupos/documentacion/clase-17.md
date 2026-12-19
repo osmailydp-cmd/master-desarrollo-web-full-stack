@@ -14,14 +14,25 @@ En esta clase del módulo **Linux y la Terminal** se aplican los conocimientos s
 
 **Objetivo:** Consultar los archivos de configuración y extraer información mediante filtros.
 
+## 2. Ejercicio 1 — Información sobre usuarios y grupos
+
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | 1.1. Mostrar `/etc/passwd` de forma paginada. | Pendiente |
-| ☐ | 1.2. Mostrar nombre, UID y shell de cada usuario. | Pendiente |
-| ☐ | 1.3. Contar los usuarios registrados utilizando filtros y `wc`. | Pendiente |
-| ☐ | 1.4. Contar los grupos registrados. | Pendiente |
-| ☐ | 1.5. Mostrar nombre y GID de cada grupo. | Pendiente |
-| ☐ | 1.6. Mostrar los miembros secundarios del grupo `osmaily`. | Pendiente |
+| ☑ | **1.1.** Mostrar `/etc/passwd` de forma paginada. | `more /etc/passwd` |
+| ☑ | **1.2.** Mostrar nombre de usuario, UID y shell de inicio de cada usuario. | `cut -d ":" -f 1,3,7 /etc/passwd` |
+| ☑ | **1.3.** Contar los usuarios registrados utilizando filtros y `wc`. | `cut -d ":" -f 1 /etc/passwd \| wc -l` |
+| ☑ | **1.4.** Contar los grupos registrados en el sistema. | `wc -l /etc/group` |
+| ☑ | **1.5.** Mostrar únicamente el nombre y GID de cada grupo. | `cut -d ":" -f 1,3 /etc/group` |
+| ☑ | **1.6.** Mostrar los miembros secundarios del grupo `osmaily`. | `grep "osmaily:" /etc/group \| cut -d ":" -f 4` |
+
+### Resultados verificados
+
+- **Usuarios registrados:** 52.
+- **Grupos registrados:** 81.
+- **Grupo `osmaily`:** GID `1000`, sin miembros secundarios registrados.
+- **Usuarios adicionales identificados:** `usurio1`, `usuario1` y `usuario2`.
+
+**Estado: Ejercicio 1 completado y verificado (6/6 actividades).**
 
 ---
 

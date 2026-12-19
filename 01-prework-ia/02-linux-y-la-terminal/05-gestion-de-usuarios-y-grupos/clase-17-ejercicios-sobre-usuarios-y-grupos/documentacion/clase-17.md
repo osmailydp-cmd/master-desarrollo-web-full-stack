@@ -44,11 +44,13 @@ En esta clase del módulo **Linux y la Terminal** se aplican los conocimientos s
 
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | Crear `usuario1cfgm`, nombre «Mi Usuario 1», UID `1101`. | Pendiente |
-| ☐ | Crear `usuario2cfgm`, nombre «Mi Usuario 2», UID `1102`. | Pendiente |
-| ☐ | Crear el grupo `cfgm1`, GID `1100`, y añadir los dos usuarios. | Pendiente |
-| ☐ | Filtrar `/etc/passwd` para mostrar usuarios cuyos nombres comienzan por `usuario`. | Pendiente |
-| ☐ | Reiniciar la sesión y comprobar que aparecen los dos usuarios. | Pendiente |
+| ☐ | Crear `usuario1cfgm`, nombre completo «Mi Usuario 1», UID `1101` y contraseña `usuario1cfgm`. | Pendiente |
+| ☐ | Crear `usuario2cfgm`, nombre completo «Mi Usuario 2», UID `1102` y contraseña `usuario2cfgm`. | Pendiente |
+| ☐ | Crear el grupo `cfgm1`, GID `1100`, y añadir como miembros a `usuario1cfgm` y `usuario2cfgm`. | Pendiente |
+| ☐ | Mostrar únicamente los usuarios de `/etc/passwd` cuyos nombres comiencen por `usuario`. | Pendiente |
+| ☐ | Reiniciar la sesión y comprobar que aparecen los dos nuevos usuarios. | Pendiente |
+
+**Modalidad:** creación y configuración mediante la interfaz gráfica de Ubuntu, documentando los pasos con capturas de pantalla.
 
 ### 3.2. Propiedad y acceso a archivos
 

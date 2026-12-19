@@ -9,10 +9,10 @@
 
 | Clase del módulo | Título | Acceso |
 |---|---|---|
-| 16 | Gestión de usuarios y grupos | [Ver clase](clase-16-gestion-de-usuarios-y-grupos/README.md) |
-| 17 | Ejercicios sobre usuarios y grupos | [Ver clase](clase-17-ejercicios-sobre-usuarios-y-grupos/README.md) |
-| 18 | Gestión de permisos | [Ver clase](clase-18-gestion-de-permisos/README.md) |
-| 19 | Ejercicios con gestión de permisos | [Ver clase](clase-19-ejercicios-con-gestion-de-permisos/README.md) |
+| 16 | Gestión de usuarios y grupos | [Ver clase](clase-16-gestion-de-usuarios-y-grupos/documentacion/clase-16.md) |
+| 17 | Ejercicios sobre usuarios y grupos | [Ver clase](clase-17-ejercicios-sobre-usuarios-y-grupos/documentacion/clase-17.md) |
+| 18 | Gestión de permisos | [Ver clase](clase-18-gestion-de-permisos/documentacion/clase-18.md) |
+| 19 | Ejercicios con gestión de permisos | [Ver clase](clase-19-ejercicios-con-gestion-de-permisos/documentacion/clase-19.md) |
 
 ## Seguimiento
 

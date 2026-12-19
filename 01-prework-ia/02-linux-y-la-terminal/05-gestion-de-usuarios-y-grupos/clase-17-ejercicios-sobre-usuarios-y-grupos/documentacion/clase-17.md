@@ -191,19 +191,6 @@ El operador `2>` guarda los mensajes de error en un archivo.
 | `finger` | Consultar información de usuarios. |
 | `2>` | Redireccionar mensajes de error. |
 
----
 
-## 11. Registro de progreso
 
-| Ejercicio | Tema | Estado |
-|---|---|---|
-| 1 | Información de usuarios y grupos | Pendiente |
-| 2 | Gestión en modo gráfico | Pendiente |
-| 3 | Creación de usuarios | Pendiente |
-| 4 | Eliminación de usuarios | Pendiente |
-| 5 | Creación y eliminación de grupos | Pendiente |
-| 6 | Modificación de usuarios | Pendiente |
-| 7 | Gestión completa de usuarios | Pendiente |
-| 8 | Permisos de archivos | Pendiente |
 
-**Estado de la clase: En proceso.**

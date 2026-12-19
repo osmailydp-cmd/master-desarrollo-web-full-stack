@@ -44,13 +44,19 @@ En esta clase del módulo **Linux y la Terminal** se aplican los conocimientos s
 
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | Crear `usuario1cfgm`, nombre completo «Mi Usuario 1», UID `1101` y contraseña `usuario1cfgm`. | Pendiente |
-| ☐ | Crear `usuario2cfgm`, nombre completo «Mi Usuario 2», UID `1102` y contraseña `usuario2cfgm`. | Pendiente |
-| ☐ | Crear el grupo `cfgm1`, GID `1100`, y añadir como miembros a `usuario1cfgm` y `usuario2cfgm`. | Pendiente |
-| ☐ | Mostrar únicamente los usuarios de `/etc/passwd` cuyos nombres comiencen por `usuario`. | Pendiente |
-| ☐ | Reiniciar la sesión y comprobar que aparecen los dos nuevos usuarios. | Pendiente |
+| ☑ | Crear `usuario1cfgm`, nombre completo «Mi Usuario 1», UID `1101` y contraseña `usuario1cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar los datos y la contraseña → Añadir. **Terminal:** `sudo usermod -u 1101 usuario1cfgm && id -u usuario1cfgm`. |
+| ☑ | Crear `usuario2cfgm`, nombre completo «Mi Usuario 2», UID `1102` y contraseña `usuario2cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar los datos y la contraseña → Añadir. **Terminal:** `sudo usermod -u 1102 usuario2cfgm && id -u usuario2cfgm`. |
+| ☑ | Crear el grupo `cfgm1`, GID `1100`, y añadir como miembros a `usuario1cfgm` y `usuario2cfgm`. | **Interfaz gráfica:** Usuarios y grupos → Gestionar grupos → Añadir → Nombre `cfgm1` → ID `1100` → Seleccionar ambos usuarios → Aceptar. |
+| ☑ | Mostrar únicamente los usuarios de `/etc/passwd` cuyos nombres comienzan por `usuario`. | `grep "^usuario" /etc/passwd` |
+| ☑ | Reiniciar la sesión y comprobar que aparecen los dos nuevos usuarios. | **Interfaz gráfica:** Cerrar/reiniciar sesión → Pantalla de inicio de Ubuntu → Verificados «Mi Usuario 1» y «Mi Usuario 2». |
 
-**Modalidad:** creación y configuración mediante la interfaz gráfica de Ubuntu, documentando los pasos con capturas de pantalla.
+**Resultados verificados:**
+
+- `usuario1cfgm`: UID `1101`.
+- `usuario2cfgm`: UID `1102`.
+- Grupo `cfgm1`: creado con GID `1100` y ambos usuarios seleccionados como miembros.
+- Ambos usuarios visibles en la pantalla de inicio de sesión.
+
 
 ### 3.2. Propiedad y acceso a archivos
 

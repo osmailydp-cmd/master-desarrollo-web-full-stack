@@ -35,4 +35,175 @@ En esta clase del módulo **Linux y la Terminal** se aplican los conocimientos s
 |---|---|---|
 | ☐ | Crear `usuario1cfgm`, nombre «Mi Usuario 1», UID `1101`. | Pendiente |
 | ☐ | Crear `usuario2cfgm`, nombre «Mi Usuario 2», UID `1102`. | Pendiente |
-| ☐ | Crear el grupo `cfgm1`, GID `110
+| ☐ | Crear el grupo `cfgm1`, GID `1100`, y añadir los dos usuarios. | Pendiente |
+| ☐ | Filtrar `/etc/passwd` para mostrar usuarios cuyos nombres comienzan por `usuario`. | Pendiente |
+| ☐ | Reiniciar la sesión y comprobar que aparecen los dos usuarios. | Pendiente |
+
+### 3.2. Propiedad y acceso a archivos
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | Iniciar sesión como `usuario1cfgm` e identificar su carpeta personal. | Pendiente |
+| ☐ | Crear `ficherousuario1.txt` con nombre y apellidos. | Pendiente |
+| ☐ | Cambiar gráficamente el grupo del archivo a `cfgm1`, con acceso de solo lectura. | Pendiente |
+| ☐ | Iniciar sesión como `usuario2cfgm` e identificar su carpeta personal. | Pendiente |
+| ☐ | Comprobar si puede leer y modificar `ficherousuario1.txt`. | Pendiente |
+| ☐ | Volver al usuario principal y comprobar si puede leer y modificar el mismo archivo. | Pendiente |
+
+**Documentación solicitada:** capturas de pantalla de los pasos realizados.
+
+---
+
+## 4. Ejercicio 3 — Crear usuarios desde la terminal
+
+**Objetivo:** Crear usuarios, asignar grupos primarios y secundarios, y consultar sus datos.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 3.1. Crear `pepe` y mostrar su nombre y UID. | Pendiente |
+| ☐ | 3.2. Identificar su grupo principal. | Pendiente |
+| ☐ | 3.3. Añadir `pepe` al grupo secundario `grupo1cfgm` y comprobarlo. | Pendiente |
+| ☐ | 3.4. Crear `juan` con grupo primario `grupo1cfgm`. | Pendiente |
+| ☐ | 3.5. Crear `marilo` con grupo primario `grupo1cfgm` y directorio `/home/carpetamarilo`. | Pendiente |
+| ☐ | 3.6. Añadir `marilo` al grupo secundario `pepe` y comprobarlo. | Pendiente |
+
+---
+
+## 5. Ejercicio 4 — Eliminar usuarios desde la terminal
+
+**Objetivo:** Eliminar usuarios conservando o eliminando sus archivos y aprender a redireccionar errores.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 4.1. Eliminar `marilo` junto con su directorio personal y verificarlo. | Pendiente |
+| ☐ | 4.2. Iniciar sesión como `juan` y crear `fichero_juan.txt` con un listado largo de su carpeta personal. | Pendiente |
+| ☐ | 4.3. Eliminar `juan` conservando su directorio personal y explicar el resultado. | Pendiente |
+| ☐ | 4.4. Desde una sesión de `pepe`, intentar eliminarlo junto con sus archivos y guardar los errores en `error_eliminapepe.txt`. | Pendiente |
+
+**Redirección de errores:**
+
+```bash
+comando 2> errores.txt
+```
+
+El operador `2>` guarda los mensajes de error en un archivo.
+
+---
+
+## 6. Ejercicio 5 — Añadir y eliminar usuarios y grupos
+
+**Objetivo:** Practicar la creación, asignación y eliminación de usuarios y grupos, identificando posibles restricciones.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 5.1. Crear `clase1` y consultar su GID. | Pendiente |
+| ☐ | 5.2. Crear `luis` con grupo primario `clase1`. | Pendiente |
+| ☐ | 5.3. Crear el grupo `clase2`. | Pendiente |
+| ☐ | 5.4. Crear `daniel` con grupo primario `clase2`. | Pendiente |
+| ☐ | 5.5. Crear `manuel` con grupo primario `clase2`. | Pendiente |
+| ☐ | 5.6. Añadir `manuel` al grupo secundario `clase1`. | Pendiente |
+| ☐ | 5.7. Añadir `daniel` al grupo secundario `clase1`. | Pendiente |
+| ☐ | 5.8. Intentar eliminar `clase2` y explicar el resultado. | Pendiente |
+| ☐ | 5.9. Intentar eliminar `clase1` y explicar el resultado. | Pendiente |
+| ☐ | 5.10. Eliminar `luis` y su carpeta personal. | Pendiente |
+| ☐ | 5.11. Volver a intentar eliminar `clase1` y comprobar qué ocurre con `daniel` y `manuel`. | Pendiente |
+| ☐ | 5.12. Realizar las operaciones necesarias para eliminar `clase2`. | Pendiente |
+
+---
+
+## 7. Ejercicio 6 — Modificar datos de usuarios
+
+**Objetivo:** Modificar el UID y los grupos de usuarios existentes.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 6.1. Crear el grupo `grupo1`. | Pendiente |
+| ☐ | 6.2. Crear `marcos` con grupo principal `grupo1`. | Pendiente |
+| ☐ | 6.3. Añadir `marcos` al grupo secundario `grupo1cfgm`. | Pendiente |
+| ☐ | 6.4. Cambiar el UID de `marcos` a `4000`. | Pendiente |
+| ☐ | 6.5. Comprobar el cambio de UID de dos formas. | Pendiente |
+| ☐ | 6.6. Intentar eliminar `grupo1` y explicar el resultado. | Pendiente |
+| ☐ | 6.7. Cambiar el grupo principal de `marcos` a `grupo1cfgm`. | Pendiente |
+| ☐ | 6.8. Eliminar `marcos` y todos sus archivos y carpetas. | Pendiente |
+| ☐ | 6.9. Eliminar `grupo1` y explicar si es posible. | Pendiente |
+
+---
+
+## 8. Ejercicio 7 — Gestión completa de usuarios
+
+**Objetivo:** Integrar creación de usuarios, grupos, cambio de sesión y administración de propietarios.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 7.1. Crear el grupo `ofimatica`. | Pendiente |
+| ☐ | 7.2. Crear el grupo `som`. | Pendiente |
+| ☐ | 7.3. Crear `antonio` con grupo principal `ofimatica`. | Pendiente |
+| ☐ | 7.4. Crear `roberto` con grupo principal `ofimatica`. | Pendiente |
+| ☐ | 7.5. Crear `carlos` con grupo principal `som`. | Pendiente |
+| ☐ | 7.6. Añadir `roberto` al grupo secundario `som` y comprobarlo. | Pendiente |
+| ☐ | 7.7. Iniciar sesión como `antonio` y crear `f1.txt` con su nombre completo. | Pendiente |
+| ☐ | 7.8. Comprobar el propietario y grupo de `f1.txt`. | Pendiente |
+| ☐ | 7.9. Iniciar sesión como `roberto`, crear `f2.txt` con `gedit` o `nano` y comprobar su propietario y grupo. | Pendiente |
+| ☐ | 7.10. Cambiar el propietario de `f2.txt` a `carlos` y su grupo a `som`. Verificarlo. | Pendiente |
+| ☐ | 7.11. Consultar información de `roberto` con `finger`. | Pendiente |
+
+---
+
+## 9. Ejercicio 8 — Gestión de permisos de archivos
+
+**Objetivo:** Cambiar permisos y comprobar el acceso de diferentes usuarios.
+
+| Estado | Enunciado | Respuesta / Comando |
+|---|---|---|
+| ☐ | 8.1. Cambiar a `pepe` sin reiniciar el equipo. | Pendiente |
+| ☐ | 8.2. Crear un archivo llamado `permisos pepe.txt` con `nano`. | Pendiente |
+| ☐ | 8.3. Mostrar únicamente los permisos del grupo del archivo, utilizando filtros. | Pendiente |
+| ☐ | 8.4. Asignar todos los permisos al propietario y lectura al grupo y otros usuarios. | Pendiente |
+| ☐ | 8.5. Añadir `osmaily` al grupo de `pepe` como miembro secundario. | Pendiente |
+| ☐ | 8.6. Cambiar a `osmaily`. | Pendiente |
+| ☐ | 8.7. Intentar acceder al archivo y comprobar qué sucede. | Pendiente |
+| ☐ | 8.8. Permitir que `osmaily` escriba en el archivo la frase «tengo permiso». | Pendiente |
+
+---
+
+## 10. Comandos principales que se utilizarán
+
+| Comando | Función |
+|---|---|
+| `more` | Visualizar archivos por páginas. |
+| `cut` | Extraer campos. |
+| `grep` | Filtrar información. |
+| `wc` | Contar líneas y otros elementos. |
+| `adduser` | Crear usuarios o añadirlos a grupos. |
+| `addgroup` | Crear grupos. |
+| `deluser` | Eliminar usuarios. |
+| `delgroup` | Eliminar grupos. |
+| `usermod` | Modificar usuarios. |
+| `id` | Consultar identificadores y grupos. |
+| `groups` | Consultar grupos de un usuario. |
+| `su` | Cambiar de usuario. |
+| `sudo` | Ejecutar comandos con privilegios administrativos. |
+| `nano` | Crear y editar archivos. |
+| `ls -l` | Consultar permisos y propietarios. |
+| `chown` | Cambiar propietarios y grupos de archivos. |
+| `chgrp` | Cambiar el grupo de archivos. |
+| `chmod` | Modificar permisos. |
+| `finger` | Consultar información de usuarios. |
+| `2>` | Redireccionar mensajes de error. |
+
+---
+
+## 11. Registro de progreso
+
+| Ejercicio | Tema | Estado |
+|---|---|---|
+| 1 | Información de usuarios y grupos | Pendiente |
+| 2 | Gestión en modo gráfico | Pendiente |
+| 3 | Creación de usuarios | Pendiente |
+| 4 | Eliminación de usuarios | Pendiente |
+| 5 | Creación y eliminación de grupos | Pendiente |
+| 6 | Modificación de usuarios | Pendiente |
+| 7 | Gestión completa de usuarios | Pendiente |
+| 8 | Permisos de archivos | Pendiente |
+
+**Estado de la clase: En proceso.**

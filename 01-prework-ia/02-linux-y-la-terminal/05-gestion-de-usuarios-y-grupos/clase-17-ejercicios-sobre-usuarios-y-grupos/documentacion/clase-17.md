@@ -42,21 +42,41 @@ En esta clase del módulo **Linux y la Terminal** se aplican los conocimientos s
 
 ### 3.1. Creación y configuración
 
+#### Herramienta gráfica utilizada: Users and Groups
+
+La aplicación predeterminada **Configuración → Usuarios** de Ubuntu no ofrecía las opciones necesarias para gestionar grupos ni acceder a determinados ajustes avanzados.
+
+Para disponer de estas funciones, se instaló una herramienta adicional:
+
+1. Abrir el **Centro de aplicaciones** de Ubuntu.
+2. Escribir `user` en el buscador.
+3. Localizar e instalar la aplicación **Users and Groups**.
+4. Abrir **Mostrar aplicaciones** desde el escritorio de Ubuntu.
+5. Buscar `user` y ejecutar **Usuarios y grupos**.
+6. Desde la ventana **Ajustes de los usuarios**, acceder a:
+   - **Ajustes avanzados → Avanzado:** consultar y modificar el UID, directorio personal, shell y grupo principal.
+   - **Gestionar grupos:** crear grupos, establecer su GID y seleccionar los usuarios miembros.
+
+Esta herramienta permitió realizar las tareas de administración gráfica solicitadas en el ejercicio.
+
+#### Actividades realizadas
+
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☑ | Crear `usuario1cfgm`, nombre completo «Mi Usuario 1», UID `1101` y contraseña `usuario1cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar los datos y la contraseña → Añadir. **Terminal:** `sudo usermod -u 1101 usuario1cfgm && id -u usuario1cfgm`. |
-| ☑ | Crear `usuario2cfgm`, nombre completo «Mi Usuario 2», UID `1102` y contraseña `usuario2cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar los datos y la contraseña → Añadir. **Terminal:** `sudo usermod -u 1102 usuario2cfgm && id -u usuario2cfgm`. |
-| ☑ | Crear el grupo `cfgm1`, GID `1100`, y añadir como miembros a `usuario1cfgm` y `usuario2cfgm`. | **Interfaz gráfica:** Usuarios y grupos → Gestionar grupos → Añadir → Nombre `cfgm1` → ID `1100` → Seleccionar ambos usuarios → Aceptar. |
+| ☑ | Crear `usuario1cfgm`, nombre completo «Mi Usuario 1», UID `1101` y contraseña `usuario1cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar datos y contraseña → Añadir. **Terminal:** `sudo usermod -u 1101 usuario1cfgm && id -u usuario1cfgm`. |
+| ☑ | Crear `usuario2cfgm`, nombre completo «Mi Usuario 2», UID `1102` y contraseña `usuario2cfgm`. | **Interfaz gráfica:** Configuración → Usuarios → Añadir usuario → Completar datos y contraseña → Añadir. **Terminal:** `sudo usermod -u 1102 usuario2cfgm && id -u usuario2cfgm`. |
+| ☑ | Crear el grupo `cfgm1`, GID `1100`, y añadir como miembros a `usuario1cfgm` y `usuario2cfgm`. | **Users and Groups:** Gestionar grupos → Añadir → Nombre `cfgm1` → ID `1100` → Seleccionar ambos usuarios → Aceptar. |
 | ☑ | Mostrar únicamente los usuarios de `/etc/passwd` cuyos nombres comienzan por `usuario`. | `grep "^usuario" /etc/passwd` |
-| ☑ | Reiniciar la sesión y comprobar que aparecen los dos nuevos usuarios. | **Interfaz gráfica:** Cerrar/reiniciar sesión → Pantalla de inicio de Ubuntu → Verificados «Mi Usuario 1» y «Mi Usuario 2». |
+| ☑ | Reiniciar la sesión y comprobar que aparecen los dos nuevos usuarios. | Pantalla de inicio de sesión de Ubuntu: aparecen «Mi Usuario 1» y «Mi Usuario 2». |
 
-**Resultados verificados:**
+#### Resultados verificados
 
-- `usuario1cfgm`: UID `1101`.
-- `usuario2cfgm`: UID `1102`.
-- Grupo `cfgm1`: creado con GID `1100` y ambos usuarios seleccionados como miembros.
-- Ambos usuarios visibles en la pantalla de inicio de sesión.
+- **Usuario `usuario1cfgm`:** UID `1101`.
+- **Usuario `usuario2cfgm`:** UID `1102`.
+- **Grupo `cfgm1`:** creado con GID `1100` y ambos usuarios seleccionados como miembros.
+- **Inicio de sesión:** ambos usuarios aparecen en la pantalla de Ubuntu.
 
+**Estado: Apartado 3.1 completado (5/5 actividades).**
 
 ### 3.2. Propiedad y acceso a archivos
 

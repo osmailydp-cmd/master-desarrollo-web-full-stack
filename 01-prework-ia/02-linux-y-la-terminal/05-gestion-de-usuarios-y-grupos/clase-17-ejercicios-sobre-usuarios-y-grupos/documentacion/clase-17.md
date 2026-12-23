@@ -82,14 +82,16 @@ Esta herramienta permitió realizar las tareas de administración gráfica solic
 
 | Estado | Enunciado | Respuesta / Comando |
 |---|---|---|
-| ☐ | Iniciar sesión como `usuario1cfgm` e identificar su carpeta personal. | Pendiente |
-| ☐ | Crear `ficherousuario1.txt` con nombre y apellidos. | Pendiente |
-| ☐ | Cambiar gráficamente el grupo del archivo a `cfgm1`, con acceso de solo lectura. | Pendiente |
-| ☐ | Iniciar sesión como `usuario2cfgm` e identificar su carpeta personal. | Pendiente |
-| ☐ | Comprobar si puede leer y modificar `ficherousuario1.txt`. | Pendiente |
-| ☐ | Volver al usuario principal y comprobar si puede leer y modificar el mismo archivo. | Pendiente |
+| ☑ | Iniciar sesión como `usuario1cfgm` e identificar su carpeta personal. | **Interfaz gráfica:** en la pantalla de inicio de sesión, seleccionar «Mi Usuario 1» e iniciar sesión con su contraseña. Abrir **Archivos** y seleccionar **Carpeta personal** para acceder a `/home/usuario1cfgm`. |
+| ☑ | Crear `ficherousuario1.txt` con nombre y apellidos. | **Terminal:** `nano ficherousuario1.txt` → `cat ficherousuario1.txt`. |
+| ☑ | Cambiar gráficamente el grupo del archivo a `cfgm1`, con acceso de solo lectura. | **Archivos:** clic derecho en `ficherousuario1.txt` → Propiedades → Permisos → Grupo: `cfgm1` → Acceso del grupo: Solo lectura. |
+| ☑ | Iniciar sesión como `usuario2cfgm` e identificar su carpeta personal. | **Interfaz gráfica:** cerrar la sesión de Mi Usuario 1. En la pantalla de inicio de sesión, seleccionar «Mi Usuario 2» e ingresar su contraseña. Abrir **Archivos** y seleccionar **Carpeta personal** para acceder a `/home/usuario2cfgm`. |
+| ☑ | Comprobar si puede leer y modificar `ficherousuario1.txt`. | **Procedimiento:** abrir Archivos → presionar `Ctrl + L` → introducir `/home/usuario1cfgm` → presionar Enter. **Resultado:** Ubuntu muestra «No tiene los permisos suficientes para ver el contenido de usuario1cfgm». No puede acceder al directorio y, por tanto, tampoco leer ni modificar el archivo desde esa ubicación. |
+| ☑ | Volver al usuario principal y comprobar si puede leer y modificar el mismo archivo. | **Interfaz gráfica:** cerrar la sesión de Mi Usuario 2 e iniciar sesión como Osmaily. Abrir Archivos → presionar `Ctrl + L` → introducir `/home/usuario1cfgm` → presionar Enter. **Resultado:** Ubuntu muestra nuevamente «No tiene los permisos suficientes para ver el contenido de usuario1cfgm». Tampoco puede acceder al directorio ni leer o modificar el archivo desde esa ubicación. |
 
-**Documentación solicitada:** capturas de pantalla de los pasos realizados.
+**Conclusión:** tanto `usuario2cfgm` como `osmaily` tienen restringido el acceso al directorio personal de `usuario1cfgm`, debido a los permisos del directorio.
+
+**Estado: 6 de 6 actividades completadas.**
 
 ---
 
